@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kellerraum mit Schwerlastregalen</title>
+<meta name="claude:search" content="3D-Modell eines Kellerraums mit sieben Varianten für schwarze Schwerlastregale. Man wechselt zwischen leerem Raum und den Varianten, dreht den Raum oder geht hinein, öffnet das Fenster und vergleicht darunter Stückliste, Lagerfläche und Preise. Auch: Regalplaner, Raumplaner, Kellerregal.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#cfcac2,#1d1c1a);--ink:light-dark(#1b1a18,#f3f0ea);--panel:light-dark(#fffffff2,#2b2a27f2);--line:light-dark(#0002,#fff3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+#stage{height:100vh;height:100dvh;min-height:520px;display:flex;flex-direction:column}
+main{position:relative;flex:1;min-height:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:3px solid #ffd400;outline-offset:-3px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;left:0;top:0;padding:1px 7px;border-radius:4px;background:#ffd400;color:#1b1a18;font-size:13px;font-weight:600;white-space:nowrap}
+#labels .est{background:#fff;box-shadow:inset 0 0 0 1.5px #b39500}
+#hint{position:absolute;left:16px;bottom:12px;margin:0;padding:4px 10px;border-radius:6px;background:var(--panel);font-size:13px;pointer-events:none;max-width:calc(100% - 32px)}
+section{padding:40px 16px 56px;max-width:1240px;margin:auto}
+h2{font-size:32px;line-height:1.05;margin:0 0 10px;font-weight:600}h3{font-size:20px;margin:0 0 6px}
+section p{max-width:68ch;margin:0 0 12px;font-weight:400;font-size:16px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0 32px}
+article{background:var(--panel);border-radius:10px;padding:20px;display:flex;flex-direction:column}
+article b{font-size:28px;font-weight:600;line-height:1.1}article p{font-size:15px}
+article ul{list-style:none;margin:0 0 16px;padding:0;font-weight:400;flex:1}
+article li{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:12px;justify-content:space-between}article li span:last-child{white-space:nowrap;flex:none}
+article dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 16px}dd{margin:0;font-weight:600}dt{font-weight:400}
+a{color:inherit;text-underline-offset:3px}section li{margin-bottom:4px}.notes{font-weight:400;font-size:16px;max-width:72ch;padding-left:20px}
+footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+h1{font-size:17px;font-weight:600;margin:0;line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:light-dark(#fff,#1d1c1a)}
+:is(button,input):focus-visible{outline:3px solid #d9b400;outline-offset:2px}
+label{display:flex;align-items:center;gap:8px}
+input{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;width:76px;min-height:44px;padding:0 8px}
+#err{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+#err[hidden]{display:none}
+@media(max-width:600px){footer{padding:8px 12px;gap:8px}button{padding:0 10px;font-size:14px}h1{width:100%}}
+@media(max-width:600px){footer nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}footer nav button{flex:none;white-space:nowrap}footer label:last-of-type,#hint{display:none}#labels span{font-size:10px;padding:1px 4px}}
+</style></head><body>
+<div id="stage"><main><canvas id="c" tabindex="0" aria-label="3D-Modell des leeren Raums"></canvas><div id="labels"></div><p id="hint"></p><p id="err">3D-Ansicht wird geladen …</p></main>
+<footer>
+<h1>Kellerraum 3,62 × 4,40 m</h1>
+<nav id="vars" aria-label="Regalvariante"></nav>
+<nav id="nav" aria-label="Ansicht"></nav>
+<button id="dims" aria-pressed="true">Maße</button>
+<button id="win" aria-pressed="false">Fenster öffnen</button>
+<button id="more">Stückliste und Preise</button>
+<label>Gang (cm) <input id="gang" type="number" min="70" max="70" step="5" value="70" disabled></label>
+<label>Raumhöhe (cm, geschätzt) <input id="height" type="number" min="215" max="300" step="1" value="222"></label>
+</footer></div>
+<section id="list"><h2>Sieben Varianten im Vergleich</h2>
+<p>Alle Regale sind 40 cm tief und schwarz. An der 3,39-m-Wand stehen immer 3,30 m Regal. 3,40 m würden wegen der Sockelleisten nicht mehr passen. Davor stehen je nach Variante eine oder zwei Reihen im Raum. Befestigungsmaterial ist nicht eingerechnet.</p>
+<p><a href="Kellerraum-Regale.pdf">Alles als PDF öffnen (auch ohne Internet nutzbar, wenn vorher gespeichert)</a></p>
+<div id="cards"></div>
+<h3>So werden die Reihen im Raum angeschraubt</h3>
+<ol class="notes">
+<li>Zuerst die Regale an der Fensterwand und an der 3,39-m-Wand fest in die Wand dübeln. Sie halten danach die Reihen im Raum mit. Die nächsten Schritte gelten für die Reihe vor der Regalwand.</li>
+<li>Zwei gelochte Montageschienen aus Stahl waagerecht auf die Front des halbhohen Regals neben dem Fenster legen, auf etwa 45 und 85 cm Höhe. An beiden Pfosten verschrauben.</li>
+<li>Das halbhohe Regal der Reihe mit der schmalen Seite davorstellen und beide Pfosten an die Schienen schrauben, im Modell gelb.</li>
+<li>Das zweite Regal der Reihe auf etwa 45 und 85 cm Höhe mit dem ersten verschrauben.</li>
+<li>Bei der Insel (E) beide Reihen an die Schienen schrauben und die Rückseiten miteinander verschrauben.</li>
+<li>Bei den Varianten C, D, F und G die vordere Reihe mit der schmalen Seite direkt an die Fensterwand dübeln und seitlich mit dem Fensterregal verschrauben. Sie braucht keine Schienen.</li>
+<li>Durchgehende Schrauben M6 oder M8 mit großen Unterlegscheiben und selbstsichernden Muttern nehmen. Vorhandene Löcher in den Pfosten nutzen, wenn sie passen.</li>
+<li>Das freie Ende an der Türseite mit Winkeln am Boden sichern. Bei B, F und G ist das Pflicht, weil dort hohe Regale im Raum stehen. Bei F und G die vordere Reihe zusätzlich auf 170 cm Höhe an die Fensterwand dübeln. Vor dem Bohren klären, ob dort eine Fußbodenheizung oder Leitungen liegen.</li>
+</ol>
+<h3>Vor dem Kauf</h3>
+<ul class="notes">
+<li>Breite beider Wände direkt am Boden und auf 180 cm Höhe nachmessen. Eingerechnet sind 1 cm Sockelleiste je Seite, es bleiben etwa 7 cm Luft.</li>
+<li>Unter dem Fenster stehen 90 cm hohe Regale. Kisten obendrauf dürfen höchstens etwa 55 cm hoch sein, sonst blockieren sie den Flügel. Das gilt auch für die halbhohen Regale der Reihen im Raum.</li>
+<li>Bei C und F sind die Gänge 70 cm breit. Vor dem Bestellen am Boden abkleben und mit der größten Kiste ausprobieren. Die Breite ist dort fest, weil die Regale nur so ohne Lücke aneinanderpassen.</li>
+<li>Arebos gibt an, dass sich das 180er auch als zwei halbhohe Regale aufbauen lässt. Die fünf Böden verteilen sich dann auf drei und zwei. Bei D, E und G ist je ein Boden samt Trägern aus hohen Regalen umgesetzt, damit jedes halbhohe Regal drei Böden hat. Die Teilbarkeit steht beim Einzelregal und beim 2er-Set in der Beschreibung.</li>
+<li>In der Ecke verdeckt das Fensterregal die unteren Fächer der Regalwand auf 40 cm Breite. Dorthin gehört, was man selten braucht. Die Fächer ab 90 cm Höhe bleiben frei erreichbar.</li>
+<li>Die hohen Regale an der Wand verschrauben, weil sie viel höher als tief sind.</li>
+<li>Schweres in den Reihen im Raum nach unten stellen. Vor dem Verschrauben in der Anleitung prüfen, ob der Hersteller zusätzliche Löcher erlaubt.</li>
+<li>Kein Regal darf tiefer als 40 cm sein. Das Außenmaß im Shop prüfen, nicht nur das Maß der Böden.</li>
+<li>Im Keller auf trockene Aufstellung achten: Die Böden sind aus MDF und quellen bei Feuchtigkeit.</li>
+<li>Preise und Lieferbarkeit am 24.12.2026 direkt auf den Shopseiten geprüft. Es sind teils Aktionspreise, sie können sich ändern. Versand innerhalb Deutschlands, ohne Inseln.</li>
+<li>Das 60er ist von einem anderen Hersteller als die 90er. Schwarzton und Pfostenform können leicht abweichen.</li>
+</ul></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),T=window.THREE;
+const fail=m=>{$('err').hidden=false;$('err').textContent=m};
+let renderer=null;
+try{renderer=new T.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true})}
+catch(e){fail('Die 3D-Ansicht konnte nicht gestartet werden. Bitte in einem aktuellen Browser mit WebGL öffnen.')}
+if(renderer){
+$('err').hidden=true;
+renderer.outputEncoding=T.sRGBEncoding;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+
+/* ---------- Maße in Metern. x nach rechts, z nach unten wie auf der Skizze ---------- */
+const PTS=[[0,0],[3.62,0],[3.62,4.40],[.23,4.43],[.23,4.19],[0,4.19]];
+const NAMES=['oben','fenster','regal','vorsprungSeite','vorsprung','tuer'];
+const WIN={s:4.40-1.24-.95,w:.95,sill:1.50,h:.45,deep:.17};   // s = Abstand ab Ecke oben rechts
+const DOOR={edge:.02,w:.875,trim:.07,top:2.20};              // geschätzt nach Foto
+const THICK=.14,BASE=.06;
+let H=2.22;
+try{const v=+localStorage.getItem('raum-h');if(v>=215&&v<=300){H=v/100;$('height').value=v}}catch(e){}
+
+/* ---------- Regale: w Breite, h Höhe, wand 's' = 3,39-m-Wand (x ab links), 'f' = Fensterwand (z der Unterkante, läuft Richtung Tür) ---------- */
+const ART={ // b = Zahl der Böden; l3 + l2 entstehen aus einem geteilten 180er
+ s90:{w:.9,h:1.8,b:5},s4:{w:.9,h:1.8,b:4},s60:{w:.6,h:1.8,b:5},l3:{w:.9,h:.9,b:3},l2:{w:.9,h:.9,b:2}};
+const SET={n:'2er-Set 180 × 90 × 40, schwarz, Arebos',eur:39.90,url:'https://www.arebos.de/de_de/heimwerken/werkstattausstattung/regalsysteme/2x-schwerlastregal-180-x-90-x-40-cm-875-kg-schwarz.html'},
+ EINZEL={n:'Einzelregal 180 × 90 × 40, schwarz, Arebos',eur:25.40,url:'https://www.arebos.de/de_de/heimwerken/werkstattausstattung/regalsysteme/schwerlastregal-180-x-90-x-40-cm-875-kg-schwarz.html'},
+ SECHZIG={n:'Regal 180 × 60 × 40, schwarz, Baudim',eur:42.90,url:'https://baudim.de/product/steckregal-180x60x40-cm-875kg-5mdf-schwarz/'},
+ VERSAND={n:'Versand Baudim (Arebos liefert versandkostenfrei)',eur:4.99};
+const RX=3.605,RZ=4.385,DEEP=.40,X0=.28,TX=RX-DEEP-.025; // 'q' = zweite Reihe: Vorderkante z=F0, stößt bei TX an das Regal der Fensterwand
+const GANG={leer:1.2,a:1.2,b:1.2,c:.7,d:.7,e:1,f:.7,g:.7};
+const form=k=>k==='f'?'c':k==='g'?'d':k; // F steht wie C, G wie D, nur mit hohen Regalen im Raum // Gangbreite je Variante
+let gang=1.2,F0=0,F1=0; // F0 = Reihe vor der 3,39-m-Wand, F1 = weitere Reihe (nur c)
+const setF=k=>{gang=GANG[k];F0=RZ-2*DEEP-gang;F1=F0-DEEP-(k==='e'?0:gang)};
+const rows=k=>'ce'.includes(form(k))?[F1,F0]:form(k)==='d'?[F1]:[F0],front=k=>rows(k)[0];
+const lane=k=>form(k)==='d'?F1+DEEP:F0+DEEP,breit=k=>RZ-DEEP-lane(k); // Gang vor der 3,39-m-Wand: Beginn und Breite
+
+const WAND=[['s60','s',X0],['s90','s',X0+.6],['s90','s',X0+1.5],['s90','s',X0+2.4]],FENSTER=[['l2','f',RZ-DEEP],['l3','f',RZ-DEEP-.9]] /* schließt ohne Lücke an die Regalwand an */;
+const wand=n=>WAND.map((u,i)=>i>0&&i<=n?['s4',...u.slice(1)]:u),F3=FENSTER.map(u=>['l3',...u.slice(1)]); // n hohe Regale geben je einen Boden an die halbhohen ab
+const VARS={
+ leer:{n:'Leer',u:[],q:[]},
+ a:{n:'A Am günstigsten',t:'Fünf 90er-Regale und ein 60er. Zwei der 90er werden geteilt und ergeben vier halbhohe. Die ganze zweite Reihe ist nur 90 cm hoch und kippt kaum.',
+  u:[...WAND,...FENSTER],q:[['l3','q',TX],['l2','q',TX-.9]],kauf:[[2,SET],[1,EINZEL],[1,SECHZIG],[1,VERSAND]]},
+ b:{n:'B Mit hohem Regal',t:'Ein 90er-Regal mehr als A. In der zweiten Reihe steht dann ein 180 cm hohes Regal, das am Boden gesichert werden muss. Ein halbes Regal bleibt übrig.',
+  u:[...WAND,...FENSTER],q:[['l3','q',TX],['s90','q',TX-.9]],kauf:[[3,SET],[1,SECHZIG],[1,VERSAND]]},
+ c:{n:'C Weitere Reihe',t:'Wie A, dazu eine weitere halbhohe Reihe. Drei der 90er werden geteilt und ergeben sechs halbhohe. Alle Regale stehen ohne Lücke aneinander: Regalwand, Fensterregale und vordere Reihe bilden ein durchgehendes U.',
+  u:[...WAND,...FENSTER], // bei 70er-Gängen endet das Fensterregal genau an der vorderen Reihe
+  q:[['l3','q',TX],['l2','q',TX-.9],['l3','r',RX],['l2','r',RX-.9]],kauf:[[3,SET],[1,SECHZIG],[1,VERSAND]]},
+ d:{n:'D Offenes U',t:'Wie C, aber ohne die mittlere Reihe. Dadurch entsteht ein breiter Gang, in dem man sich gut drehen und bücken kann. Jedes halbhohe Regal hat drei Böden, zwei hohe Regale haben dafür vier.',
+  u:[...wand(2),...F3],q:[['l3','r',RX],['l3','r',RX-.9]],kauf:[[2,SET],[1,EINZEL],[1,SECHZIG],[1,VERSAND]]},
+ e:{n:'E Insel',t:'Zwei halbhohe Reihen stehen Rücken an Rücken als 80 cm tiefe Insel. Eine Seite räumt man vom Gang ein, die andere von der Türseite. Jedes halbhohe Regal hat drei Böden, drei hohe Regale haben dafür vier.',
+  u:[...wand(3),...F3],q:[['l3','q',TX],['l3','q',TX-.9],['l3','r',TX],['l3','r',TX-.9]],kauf:[[3,SET],[1,SECHZIG],[1,VERSAND]]},
+ f:{n:'F Wie C, hoch',t:'Aufbau wie C, aber die Reihen im Raum sind 180 cm hoch. Nur das Regal der mittleren Reihe direkt am Fenster bleibt halbhoch, damit der Flügel aufgeht. Viel Lagerfläche, dafür wirken die beiden 70er-Gänge enger.',
+  u:[...WAND,...F3],q:[['l3','q',TX],['s90','q',TX-.9],['s90','r',RX],['s90','r',RX-.9]],kauf:[[4,SET],[1,SECHZIG],[1,VERSAND]]},
+ g:{n:'G Wie D, hoch',t:'Aufbau wie D, aber die vordere Reihe ist 180 cm hoch. Sie steht knapp neben dem Fenster, der Flügel schwenkt von ihr weg. Der Gang bleibt 1,80 m breit.',
+  u:[...wand(1),...F3],q:[['s90','r',RX],['s90','r',RX-.9]],kauf:[[3,SET],[1,SECHZIG],[1,VERSAND]]}};
+const rectOf=([k,w,o])=>{const a=ART[k];return a.eck?[RX-.7,RZ-.7,RX,RZ]:w==='s'?[o,RZ-DEEP,o+a.w,RZ]:w==='q'?[o-a.w,F0,o,F0+DEEP]:w==='r'?[o-a.w,F1,o,F1+DEEP]:[RX-DEEP,o-a.w,RX,o]};
+const row2=k=>VARS[k].q,units=k=>VARS[k].u.concat(row2(k));
+let variant='f',winOpen=false,sash=null;setF(variant);
+
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.03,60);
+const mat=(c,r=.95,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
+const M={wall:mat(0xf1ede6),ceil:mat(0xeeebe5),cap:new T.MeshBasicMaterial({color:0x4a4742}),base:mat(0xa39a8e,.7),frame:mat(0xfbfbfa,.45),
+ glass:mat(0x46566a,.12,{metalness:.35}),hole:new T.MeshBasicMaterial({color:0x2c2a27}),night:new T.MeshBasicMaterial({color:0x3c4a5c}),line:new T.MeshBasicMaterial({color:0x8d877d}),
+ metal:mat(0xb9babb,.35,{metalness:.5}),dim:new T.LineBasicMaterial({color:0xb88e00,depthTest:true}),hinge:mat(0xe4e4e2,.4),zinc:mat(0xc9ccce,.35,{metalness:.35}),bolt:mat(0xffd400,.5),steel:mat(0x1c1d1f,.5,{metalness:.25}),board:mat(0xa98d68,.85)};
+
+function tiles(){
+  const n=1024,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),q=n/4;
+  let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+    const l=70+R()*3;g.save();g.beginPath();g.rect(i*q,j*q,q,q);g.clip();
+    g.fillStyle=`hsl(32 11% ${l}%)`;g.fillRect(i*q,j*q,q,q);
+    for(let k=0;k<26;k++){const x=(i+R())*q,y=(j+R())*q,r=(.12+R()*.35)*q,w=R()>.5,a=g.createRadialGradient(x,y,0,x,y,r);
+      a.addColorStop(0,w?'rgba(255,250,240,.10)':'rgba(95,82,68,.07)');a.addColorStop(1,'rgba(128,120,110,0)');g.fillStyle=a;g.fillRect(i*q,j*q,q,q)}
+    g.restore()}
+  g.strokeStyle='#6d665d';g.lineWidth=2.4;
+  for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*q,0);g.lineTo(i*q,n);g.moveTo(0,i*q);g.lineTo(n,i*q);g.stroke()}
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  t.repeat.set(1/2.4,1/2.4);t.offset.set(-.57/2.4,3.90/2.4);return t}
+M.floor=mat(0xffffff,.55,{map:tiles()});
+
+/* ---------- Licht: warme Lampe wie im Raum, ohne sichtbaren Leuchtkörper ---------- */
+const hemi=new T.HemisphereLight(0xfffaf2,0xb9aea0,.56),lamp=new T.PointLight(0xffedd6,.36,0,1.1);
+const sun=new T.DirectionalLight(0xffffff,.10);sun.position.set(-2,5,-3);
+scene.add(hemi,lamp,sun);
+
+/* ---------- Aufbau ---------- */
+let room=null,walls=[],dims=[];
+const box=(g,m,s,h,d,w,t,p)=>{const b=new T.Mesh(new T.BoxGeometry(w,t,p),m);b.position.set(s+w/2,h+t/2,d+p/2);g.add(b);return b}; // Ecke links/unten/hinten
+const poly=(pts)=>{const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));return s};
+const rect=(a,b,c,d)=>poly([[a,b],[c,b],[c,d],[a,d]]);
+function quad(g,m,a,b,c,d){const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));q.computeVertexNormals();g.add(new T.Mesh(q,m))}
+function reveal(g,m,x0,y0,x1,y1,d,floor=true){ // Laibung, von innen sichtbar
+  quad(g,m,[x0,y0,0],[x0,y0,-d],[x0,y1,-d],[x0,y1,0]);
+  quad(g,m,[x1,y0,-d],[x1,y0,0],[x1,y1,0],[x1,y1,-d]);
+  quad(g,m,[x0,y1,-d],[x1,y1,-d],[x1,y1,0],[x0,y1,0]);
+  if(floor)quad(g,m,[x0,y0,0],[x1,y0,0],[x1,y0,-d],[x0,y0,-d])}
+function dim(group,a,b,text,o={}){
+  const A=new T.Vector3(...a),B=new T.Vector3(...b),t=new T.Vector3(...(o.tick||[0,.05,0])),g=new T.BufferGeometry().setFromPoints([A,B,A.clone().sub(t),A.clone().add(t),B.clone().sub(t),B.clone().add(t)]);
+  const l=new T.LineSegments(g,M.dim);group.add(l);
+  const e=document.createElement('span');e.textContent=text;if(o.est)e.className='est';$('labels').append(e);
+  dims.push({l,e,A,B,group,mode:o.mode||'',at:o.at??.5,wall:o.wall,low:o.low,own:o.own})}
+
+function build(){
+  if(room){scene.remove(room);room.traverse(o=>o.geometry&&o.geometry.dispose())}
+  $('labels').textContent='';walls=[];dims=[];room=new T.Group();scene.add(room);
+  lamp.position.set(1.9,H-.42,2.0);
+  const plan=poly(PTS.map(p=>[p[0],-p[1]]));
+  const fl=new T.Mesh(new T.ShapeGeometry(plan),M.floor);fl.rotation.x=-Math.PI/2;room.add(fl);
+  const cg=new T.ShapeGeometry(poly(PTS)),ce=new T.Mesh(cg,M.ceil);ce.rotation.x=Math.PI/2;ce.position.y=H;room.add(ce);
+  const n=PTS.length,dirs=PTS.map((p,i)=>{const q=PTS[(i+1)%n],L=Math.hypot(q[0]-p[0],q[1]-p[1]);return{L,x:(q[0]-p[0])/L,z:(q[1]-p[1])/L}});
+  const convex=i=>{const a=dirs[(i+n-1)%n],b=dirs[i];return a.x*b.z-a.z*b.x>0};
+  PTS.forEach((p,i)=>{
+    const d=dirs[i],L=d.L,g=new T.Group(),N=new T.Vector3(-d.z,0,d.x);
+    g.matrixAutoUpdate=false;g.matrix.makeBasis(new T.Vector3(d.x,0,d.z),new T.Vector3(0,1,0),N).setPosition(p[0],0,p[1]);
+    room.add(g);walls.push({g,N,p:new T.Vector3(p[0],0,p[1])});
+    const s=rect(0,0,L,H),name=NAMES[i],bases=[[0,L]];
+    if(name==='fenster'){
+      const a=WIN.s,b=a+WIN.w,y=WIN.sill,t=y+WIN.h,D=WIN.deep;s.holes.push(rect(a,y,b,t));reveal(g,M.wall,a,y,b,t,D);
+      const f=(x0,y0,x1,y1,w,z,p)=>{box(g,M.frame,x0,y0,z,x1-x0,w,p);box(g,M.frame,x0,y1-w,z,x1-x0,w,p);box(g,M.frame,x0,y0+w,z,w,y1-y0-2*w,p);box(g,M.frame,x1-w,y0+w,z,w,y1-y0-2*w,p)};
+      f(a,y,b,t,.035,-D-.05,.05);                       // Blendrahmen
+      sash=new T.Group();sash.position.set(b-.022,0,-D+.015);g.add(sash);const X=b-.022,Z=-D+.015; // Flügel dreht um die rechte Kante
+      const sf=(x0,y0,w,h,z,p,m)=>box(sash,m,x0-X,y0,z-Z,w,h,p),x0=a+.022,x1=b-.022,y0=y+.022,y1=t-.022,k=.068;
+      sf(x0,y0,x1-x0,k,-D-.03,.045,M.frame);sf(x0,y1-k,x1-x0,k,-D-.03,.045,M.frame);sf(x0,y0+k,k,y1-y0-2*k,-D-.03,.045,M.frame);sf(x1-k,y0+k,k,y1-y0-2*k,-D-.03,.045,M.frame);
+      sf(a+.08,y+.08,WIN.w-.16,WIN.h-.16,-D-.014,.012,M.glass);
+      quad(g,M.night,[a,y,-D-.051],[b,y,-D-.051],[b,t,-D-.051],[a,t,-D-.051]);
+      box(g,M.hinge,b-.03,t-.10,-D+.012,.016,.075,.014);box(g,M.hinge,b-.03,y+.02,-D+.012,.016,.11,.014); // Bänder rechts
+      [-.018,0,.018].forEach((o,k)=>{const c=new T.Mesh(new T.CircleGeometry(k===1?.005:.0035,16),M.hole);c.position.set(a+.05-X,y+WIN.h/2+o,.0015);sash.add(c)}); // Bohrungen für den Griff
+      dim(g,[a,y-.09,.015],[b,y-.09,.015],'Fenster 95');
+      dim(g,[b,y-.09,.015],[L,y-.09,.015],'124');
+      dim(g,[a+.14,0,.015],[a+.14,y,.015],'Höhe 150',{tick:[.05,0,0],at:.45});
+      dim(g,[a-.08,y,.015],[a-.08,t,.015],'ca. 45',{tick:[.05,0,0],est:1});
+      dim(g,[.45,0,.015],[.45,H,.015],'Raumhöhe ca. '+Math.round(H*100),{tick:[.05,0,0],est:1});
+    }
+    if(name==='tuer'){ // s läuft vom Vorsprung zur Ecke oben links
+      const o1=L-DOOR.edge,o0=o1-DOOR.w,top=Math.min(DOOR.top,H-.01),k=DOOR.trim,a=o0+k,b=o1-k,t=top-k;
+      const hole=poly([[a,0],[b,0],[b,t],[a,t]]);s.holes.push(hole);
+      const D=.24;reveal(g,M.frame,a,0,b,t,D,false);
+      quad(g,M.base,[a,.001,0],[b,.001,0],[b,.001,-D],[a,.001,-D]);
+      quad(g,M.hole,[a,0,-D],[b,0,-D],[b,t,-D],[a,t,-D]);
+      box(g,M.frame,o0,0,0,k,top,.014);box(g,M.frame,b,0,0,k,top,.014);box(g,M.frame,a,t,0,b-a,k,.014); // Zarge
+      box(g,M.metal,b+.004,1.72,.012,.014,.09,.014);box(g,M.metal,b+.004,.25,.012,.014,.09,.014);
+      const c=L-1.0;                                     // Schalter, Steckdose, Sensor
+      box(g,M.frame,c-.04,1.03,0,.08,.16,.01);box(g,M.frame,c-.028,1.122,.01,.056,.056,.004);
+      const so=new T.Mesh(new T.CylinderGeometry(.021,.021,.003,28),M.line);so.rotation.x=Math.PI/2;so.position.set(c,1.07,.011);g.add(so);
+      box(g,M.frame,c-.045,1.405,0,.09,.09,.018);
+      bases[0]=[0,o0];
+      dim(g,[a,1.0,.015],[b,1.0,.015],'Tür ca. '+Math.round((b-a)*100),{est:1});
+    }
+    if(name==='vorsprung'){ // Revisionsklappe
+      box(g,M.frame,.02,.31,0,.19,.215,.004);
+      const e=new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(.165,.19)),new T.LineBasicMaterial({color:0x77726a}));e.position.set(.115,.4175,.006);g.add(e);
+      const c=new T.Mesh(new T.CircleGeometry(.006,20),M.line);c.position.set(.115,.49,.006);g.add(c);
+      dim(g,[0,1.45,.015],[L,1.45,.015],'23');
+    }
+    if(name==='vorsprungSeite')dim(g,[0,1.1,.015],[L,1.1,.015],'24');
+    g.add(new T.Mesh(new T.ShapeGeometry(s),M.wall));
+    bases.forEach(([a,b])=>box(g,M.base,a,0,0,b-a,BASE,.01));
+    const e0=convex(i)?THICK:-THICK,e1=convex((i+1)%n)?THICK:-THICK;
+    quad(g,M.cap,[0,H,0],[L,H,0],[L+e1,H,-THICK],[-e0,H,-THICK]);
+  });
+  // Raummaße: außen auf Wandhöhe, innen am Boden
+  const o=.34,y=H,t=[.06,0,0],u=[0,0,.06];
+  // je nach Blickrichtung an der Mauerkrone oder, bei ausgeblendeter Wand, am Boden
+  [[y,false],[0,true]].forEach(([y,low])=>{
+    dim(room,[-o,y,0],[-o,y,4.19],'4,19 m',{mode:'out',tick:t,wall:5,low});
+    dim(room,[3.62+o,y,0],[3.62+o,y,4.40],'4,40 m',{mode:'out',tick:t,wall:1,low});
+    dim(room,[.23,y,4.43+o],[3.62,y,4.40+o],'3,39 m',{mode:'out',tick:u,wall:2,low})});
+  dim(room,[.16,.012,0],[.16,.012,4.19],'4,19 m',{mode:'in',tick:t});
+  dim(room,[3.46,.012,0],[3.46,.012,4.40],'4,40 m',{mode:'in',tick:t,at:.62});
+  dim(room,[.23,.012,4.25],[3.62,.012,4.22],'3,39 m',{mode:'in',tick:u});
+}
+
+/* ---------- Regale aufstellen ---------- */
+let rack=null;
+function buildRacks(){
+  if(rack){rack.traverse(o=>o.geometry&&o.geometry.dispose());rack.parent&&rack.parent.remove(rack)}
+  dims=dims.filter(d=>{if(d.own){d.e.remove();return false}return true});
+  rack=new T.Group();room.add(rack);
+  units(variant).forEach(u=>{
+    const a=ART[u[0]],[x0,z0,x1,z1]=rectOf(u),g=new T.Group(),lv=a.b===5?[.09,.51,.94,1.37,a.h-.02]:a.b===4?[.09,.65,1.21,a.h-.02]:a.b===3?[.09,.48,a.h-.02]:[.09,a.h-.02];rack.add(g);
+    const b=(x,y,z,w,h,d,m)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),m);q.position.set(x+w/2,y+h/2,z+d/2);g.add(q)},P=.032,B=.004;
+    if(a.eck){ // Grundfläche: zwei 70er-Schenkel, 40 tiefe Stirnseiten, schräge Front
+      const f=[[x0,z1],[x0,z1-DEEP],[x1-DEEP,z0],[x1,z0],[x1,z1]];
+      lv.forEach(y=>{const mk=(h,m,o)=>{const e=new T.Mesh(new T.ExtrudeGeometry(poly(f.map(p=>[p[0]+(p[0]===x0?o:0)-(p[0]===x1?o:0),p[1]+(p[1]===z0?o:0)-(p[1]===z1?o:0)])),{depth:h,bevelEnabled:false}),m);e.rotation.x=Math.PI/2;return e};
+        const s1=mk(.04,M.steel,0);s1.position.y=y-.002;const s2=mk(.012,M.board,.006);s2.position.y=y+.01;g.add(s1,s2)});
+      f.forEach(p=>{const x=Math.min(x1-P,Math.max(x0,p[0]-P/2)),z=Math.min(z1-P,Math.max(z0,p[1]-P/2));b(x,0,z,P,a.h,P,M.steel)});
+      dim(rack,[x0,a.h+.05,z1-DEEP],[x1-DEEP,a.h+.05,z0],'Ecke 70 × 70',{own:1,tick:[0,.03,0]});return}
+    for(const [x,z,sx,sz] of [[x0,z0,1,1],[x1,z0,-1,1],[x0,z1,1,-1],[x1,z1,-1,-1]]){ // Winkelprofile
+      b(sx>0?x:x-P,0,sz>0?z:z-B,P,a.h,B,M.steel);b(sx>0?x:x-B,0,sz>0?z:z-P,B,a.h,P,M.steel)}
+    lv.forEach(y=>{b(x0+B,y-.035,z0+B,x1-x0-2*B,.04,.012,M.steel);b(x0+B,y-.035,z1-B-.012,x1-x0-2*B,.04,.012,M.steel);
+      b(x0+B,y-.035,z0+B,.012,.04,z1-z0-2*B,M.steel);b(x1-B-.012,y-.035,z0+B,.012,.04,z1-z0-2*B,M.steel);
+      b(x0+.017,y-.008,z0+.017,x1-x0-.034,.011,z1-z0-.034,M.board)});
+    const h=a.h+.05,c=Math.round(a.w*100)+(a.h<1?' halbhoch':'');
+    if(u[1]!=='f')dim(rack,[x0+.01,h,z0],[x1-.01,h,z0],c,{own:1,tick:[0,.03,0]});else dim(rack,[x0,h,z0+.01],[x0,h,z1-.01],c,{own:1,tick:[0,.03,0]});
+  });
+  if(variant!=='leer'){
+    const m=n=>n.toFixed(2).replace('.',',')+' m';
+    const R=rows(variant),fr=front(variant);
+    dim(rack,[2.0,.012,0],[2.0,.012,fr],m(fr)+' frei',{own:1,tick:[.06,0,0]});
+    R.forEach((f,i)=>{const z=i+1<R.length?R[i+1]:RZ-DEEP;if(z-f-DEEP>.01)dim(rack,[2.0,.012,f+DEEP],[2.0,.012,z],'Gang '+m(z-f-DEEP),{own:1,tick:[.06,0,0]})});
+    (variant==='e'?[F1]:R).forEach(f=>{const x=Math.min(...row2(variant).map(rectOf).filter(a=>Math.abs(a[1]-f)<.01).map(a=>a[0]));dim(rack,[0,.012,f+.2],[x,.012,f+.2],'Durchgang '+m(x),{own:1,tick:[0,0,.06]})});
+    // Befestigung: zwei Schienen auf der Front der halbhohen Regale an der Fensterwand
+    const bx=(w,h,d,x,y,z,mt)=>{const e=new T.Mesh(new T.BoxGeometry(w,h,d),mt);e.position.set(x,y,z);rack.add(e)};
+    const bolt=(x,y,z)=>{const c=new T.Mesh(new T.CylinderGeometry(.009,.009,.045,14),M.bolt);c.rotation.z=Math.PI/2;c.position.set(x,y,z);rack.add(c)};
+    (variant==='e'?[F1,F0]:form(variant)==='d'?[]:[F0]).forEach(F=>{
+    const near=VARS[variant].u.filter(u=>u[1]==='f'&&ART[u[0]].h<1).map(rectOf).filter(c=>c[1]<F+DEEP-.01&&c[3]>F+.01),lo=Math.min(...near.map(c=>c[1])),hi=Math.max(...near.map(c=>c[3]));
+    [.46,.86].forEach(y=>{bx(.024,.032,hi-lo,RX-DEEP-.0125,y,(lo+hi)/2,M.zinc);[lo+.016,hi-.016,F+.016,F+DEEP-.016].forEach(z=>bolt(TX+.012,y,z))});
+    const xb=rectOf(row2(variant)[1])[2];
+    [.46,.86].forEach(y=>[F+.016,F+DEEP-.016].forEach(z=>bolt(xb,y,z)));
+    });
+    if('cd'.includes(form(variant))){const xb=RX-.9;
+      (variant===form(variant)?[.46,.86]:[.46,.86,1.7]).forEach(y=>{[F1+.016,F1+DEEP-.016].forEach(z=>{bolt(RX,y,z);bolt(xb,y,z)});
+        if(y<1)bx(.05,.05,.006,RX-.03,y,F1+DEEP+.036,M.zinc)})}
+  }
+}
+
+/* ---------- Ansichten. Die Innenansichten stehen dort, wo die Fotos entstanden sind ---------- */
+const VIEWS={
+ aussen:{n:'Von außen',az:-2.42,pol:.80,mode:'out'},
+ grundriss:{n:'Grundriss',az:0,pol:.001,mode:'out'},
+ eingang:{n:'Beim Reinkommen',p:[.42,1.65,.42],yaw:.88,pit:-.2},
+ gang:{n:'Im Gang',p:[.45,1.6,3.2],yaw:-.05,pit:-.2,f:()=>[.45,lane(variant)+breit(variant)*.45,3.6,lane(variant)+breit(variant)*.4]},
+ schrauben:{n:'Verschraubung',p:[1.75,1.62,3.35],yaw:-.45,pit:-.3,f:()=>[variant==='f'?2.5:1.75,lane(variant)+Math.min(.55,breit(variant)*.6),variant==='f'?2.2:3.0,lane(variant)-.2]},
+ fensterecke:{n:'Fensterecke',p:[.32,1.62,1.88],yaw:.68,pit:-.22},
+ vorsprung:{n:'Vorsprung',p:[.36,1.66,1.32],yaw:1.28,pit:-.21},
+ fenster:{n:'Fenster',p:[1.8,1.59,3.21],yaw:-.58,pit:-.2,f:()=>[variant==='f'?2.42:1.7,lane(variant)+breit(variant)*.5,3.62,2.8]},
+ tuer:{n:'Tür',p:[2.09,1.62,3.10],yaw:-2.3,pit:-.18,p2:[2.7,1.62,1.5],yaw2:-2.77}};
+$('vars').innerHTML=Object.entries(VARS).map(([k,v])=>`<button id="r-${k}" data-r="${k}">${v.n}</button>`).join('');
+$('nav').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button id="v-${k}" data-v="${k}">${v.n}</button>`).join('');
+let mode='out',az=0,pol=.8,zoom=1,pos=new T.Vector3(),yaw=0,pit=0,showDims=true,vw=1,vh=1,queued=false;
+const C=new T.Vector3(1.81,.95,2.21);
+let view='aussen';
+function setVar(k){variant=k;setF(k);const g=$('gang'),frei=k==='a'||k==='b';g.min=90;g.max=frei?140:200;g.value=k==='leer'?'':Math.round(breit(k)*100);g.disabled=!frei;g.title=frei?'':'Nur bei A und B einstellbar';document.querySelectorAll('#vars button').forEach(b=>{const on=b.dataset.r===k;b.setAttribute('aria-pressed',on);if(on)b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-60});buildRacks();ask()}
+function go(k){
+  const v=VIEWS[k];
+  view=k;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));
+  mode=v.mode||'in';zoom=1;
+  if(mode==='out'){az=v.az;pol=v.pol}else{const alt=variant!=='leer'&&v.p2;pos.set(...(alt||v.p));if(alt)pos.z=Math.min(pos.z,front(variant)-.25);yaw=alt?v.yaw2:v.yaw;pit=v.pit;
+    if(v.f&&variant!=='leer'){const [x,z,tx,tz]=v.f();pos.x=x;pos.z=z;yaw=Math.atan2(tz-z,tx-x)}}
+  $('hint').textContent=mode==='out'?'Ziehen dreht den Raum, Mausrad oder zwei Finger zoomen':'Ziehen zum Umsehen, Pfeiltasten, Mausrad oder zwei Finger zum Gehen';
+  ask()}
+function route(){ // Adresse: #variante-ansicht, z. B. #b-fenster
+  const h=location.hash.slice(1),m=/^(leer|[a-g])-([a-z]+)$/.exec(h),has=k=>Object.prototype.hasOwnProperty.call(VIEWS,k);
+  if(m&&has(m[2])){if(m[1]!==variant||!rack)setVar(m[1]);go(m[2])}else{setVar(variant);go(has(h)?h:'aussen')}}
+const keep=k=>{try{history.replaceState(null,'','#'+k+'-'+view)}catch(e){}};
+const nav=(r,v)=>{const h=r+'-'+v;if(location.hash.slice(1)!==h)try{history.pushState(null,'','#'+h)}catch(e){}setVar(r);go(v)};
+addEventListener('popstate',route);
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+const tmp=new T.Vector3(),tmp2=new T.Vector3();
+function draw(){
+  queued=false;const asp=vw/vh;cam.aspect=asp;
+  if(mode==='out'){
+    const k=Math.min(1,pol/.5);cam.fov=8+22*k;const half=Math.tan(cam.fov*Math.PI/360),dist=Math.max((2.95+.25*k)/half,(2.55+.65*k)/(half*asp))*zoom;
+    C.y=H+(.75-H)*k;
+    cam.position.set(C.x+dist*Math.sin(pol)*Math.sin(az),C.y+dist*Math.cos(pol),C.z+dist*Math.sin(pol)*Math.cos(az));
+    cam.up.set(0,1,0);if(pol<.02)cam.up.set(-Math.sin(az),0,-Math.cos(az));cam.lookAt(C);
+  }else{
+    // gleicher Bildausschnitt wie die Fotos (4:3)
+    const tv=750/1415,th=1000/1415;cam.fov=2*Math.atan(asp>4/3?tv:Math.min(th/asp,tv*1.5))*180/Math.PI;
+    cam.position.copy(pos);cam.up.set(0,1,0);
+    cam.lookAt(pos.x+Math.cos(yaw)*Math.cos(pit),pos.y+Math.sin(pit),pos.z+Math.sin(yaw)*Math.cos(pit));
+  }
+  cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  walls.forEach(w=>w.g.visible=tmp.copy(cam.position).sub(w.p).dot(w.N)>0);
+  sash.rotation.y=winOpen?Math.PI/2:0;
+  room.updateMatrixWorld(true);
+  const used=[];
+  dims.forEach(d=>{
+    d.l.visible=showDims&&(!d.mode||d.mode===mode)&&(d.own||d.mode==='out'||variant==='leer')&&(d.wall===undefined||walls[d.wall].g.visible!==d.low);let ok=d.l.visible&&d.group.visible;
+    if(ok){
+      // nur den Teil der Linie vor der Kamera beschriften
+      const a=tmp.copy(d.A).applyMatrix4(d.group.matrixWorld),b=tmp2.copy(d.B).applyMatrix4(d.group.matrixWorld);
+      const pr=p=>{const q=p.clone().project(cam);return{x:(q.x+1)/2*vw,y:(1-q.y)/2*vh,z:q.z}};
+      const A=pr(a),B=pr(b);let best=null;
+      for(const [s,up] of [[d.at,0],[.4,0],[.6,0],[.3,0],[.7,0],[.2,0],[.8,0],[.5,-27],[.5,27]]){
+        const q=pr(a.clone().lerp(b,s)),w=d.e.offsetWidth||60;q.y+=up;
+        if(q.z>1||q.x<w/2+4||q.x>vw-w/2-4||q.y<14||q.y>vh-50)continue;
+        if(used.some(u=>Math.abs(u.x-q.x)<(u.w+w)/2+3&&Math.abs(u.y-q.y)<25))continue;
+        best={...q,w};break}
+      if(A.z<1&&B.z<1&&Math.hypot(A.x-B.x,A.y-B.y)<14)best=null;
+      ok=!!best;if(ok){used.push(best);d.e.style.transform=`translate(${best.x}px,${best.y}px) translate(-50%,-50%)`}
+    }
+    d.e.style.visibility=ok?'visible':'hidden'});
+  renderer.render(scene,cam)}
+
+/* ---------- Bedienung ---------- */
+const inside=(x,z)=>x>.25&&x<3.37&&z>.25&&z<4.15&&!(x<.48&&z>3.94)&&!units(variant).some(u=>{const q=rectOf(u);return x>q[0]-.2&&x<q[2]+.2&&z>q[1]-.2&&z<q[3]+.2});
+function walk(f,s){const x=pos.x+Math.cos(yaw)*f-Math.sin(yaw)*s,z=pos.z+Math.sin(yaw)*f+Math.cos(yaw)*s;
+  if(inside(x,pos.z))pos.x=x;if(inside(pos.x,z))pos.z=z;ask()}
+const zoomBy=k=>{if(mode==='out')zoom=Math.min(1.8,Math.max(.35,zoom*k));else walk((1-k)*1.6,0);ask()};
+const cv=$('c'),ptr=new Map();let pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);pinch=0});
+cv.addEventListener('pointermove',e=>{
+  const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d)zoomBy(pinch/d);pinch=d;return}
+  if(mode==='out'){az-=dx*.007;pol=Math.min(1.45,Math.max(.001,pol-dy*.006))}
+  else{yaw-=dx*.0035;pit=Math.min(1.3,Math.max(-1.3,pit+dy*.0035))}
+  ask()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{ptr.delete(e.pointerId);pinch=0});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.002))},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||scrollY>innerHeight/2||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k={ArrowUp:[1,0],w:[1,0],ArrowDown:[-1,0],s:[-1,0],ArrowLeft:[0,-1],a:[0,-1],ArrowRight:[0,1],d:[0,1]}[e.key];if(!k)return;e.preventDefault();
+  if(mode==='in')walk(k[0]*.12,k[1]*.12);else{az+=k[1]*.08;pol=Math.min(1.45,Math.max(.001,pol-k[0]*.06));ask()}});
+$('nav').addEventListener('click',e=>{const k=e.target.dataset.v;if(k)nav(variant,k)});
+$('vars').addEventListener('click',e=>{const k=e.target.dataset.r;if(k){if(mode==='in'){setVar(k);keep(k);if(!inside(pos.x,pos.z))go('eingang')}else{setVar(k);keep(k)}}});
+$('win').addEventListener('click',()=>{winOpen=!winOpen;$('win').setAttribute('aria-pressed',winOpen);$('win').textContent=winOpen?'Fenster schließen':'Fenster öffnen';ask()});
+$('more').addEventListener('click',()=>$('list').scrollIntoView());
+addEventListener('hashchange',route);
+$('dims').addEventListener('click',()=>{showDims=!showDims;$('dims').setAttribute('aria-pressed',showDims);ask()});
+$('gang').addEventListener('input',e=>{const v=+e.target.value;if(v>=+e.target.min&&v<=+e.target.max){GANG[variant]=v/100;setF(variant);buildRacks();cards();if(mode==='in'&&(VIEWS[view].f||!inside(pos.x,pos.z)))go(view);ask()}});
+$('gang').addEventListener('change',e=>{e.target.value=Math.round(gang*100)});
+$('height').addEventListener('input',e=>{const v=+e.target.value;if(v>=215&&v<=300){H=v/100;try{localStorage.setItem('raum-h',v)}catch(x){}build();rack=null;buildRacks();ask()}});
+$('height').addEventListener('change',e=>{e.target.value=Math.round(H*100)});
+const size=()=>{const r=cv.parentElement.getBoundingClientRect();vw=Math.max(1,r.width);vh=Math.max(1,r.height);renderer.setSize(vw,vh,false);draw()};
+const ro=new ResizeObserver(size);ro.observe(cv.parentElement);
+if(document.fonts)document.fonts.ready.then(ask);
+const de=(v,n)=>v.toFixed(n).replace('.',',');
+const cards=()=>{$('cards').innerHTML=Object.entries(VARS).filter(([k])=>k!=='leer').map(([k,v])=>{
+  setF(k);const all=units(k);
+  const eur=v.kauf.reduce((q,[n,a])=>q+n*a.eur,0),area=all.reduce((q,u)=>{const a=ART[u[0]];return q+a.w*DEEP*a.b},0);
+  const end=Math.min(...all.filter(u=>u[1]==='f'||u[1]==='r').map(u=>rectOf(u)[1]));
+  const q=row2(k).map(rectOf),row=Math.min(...q.map(a=>a[0])),len=row2(k).reduce((n,u)=>n+ART[u[0]].w,0);
+  return `<article><h3>${v.n}</h3><p>${v.t}</p><dl><dt>Lagerfläche aller Böden</dt><dd>${de(area,1)} m²</dd><dt>Fensterwand belegt</dt><dd>${Math.round((4.4-end)/4.4*100)} %</dd><dt>${rows(k).length>1?'Zwei Reihen, zusammen':'Reihe im Raum'}</dt><dd>${de(len,2)} m</dd><dt>Durchgang an der Türwand</dt><dd>${de(row,2)} m</dd><dt>${form(k)==='c'?'Beide Gänge, je':'Gang'}</dt><dd>${de(breit(k),2)} m</dd><dt>Vor der Reihe frei</dt><dd>${de(front(k),2)} m</dd></dl><ul>${v.kauf.map(([n,a])=>`<li><span>${a.url?`${n} × <a href="${a.url}" target="_blank" rel="noopener">${a.n}</a>`:a.n}</span><span>${de(n*a.eur,2)} €</span></li>`).join('')}</ul><p><b>${de(eur,2)} € mit Versand</b></p><button data-show="${k}">In 3D ansehen</button></article>`}).join('');setF(variant)};
+$('cards').addEventListener('click',e=>{const k=e.target.dataset.show;if(k){nav(k,'aussen');scrollTo(0,0)}});
+build();cards();route();size();
+}}
+</script></body></html>
