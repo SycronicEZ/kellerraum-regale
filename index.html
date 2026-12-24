@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kellerraum mit Schwerlastregalen</title>
-<meta name="claude:search" content="3D-Modell eines Kellerraums mit neun Varianten für schwarze Schwerlastregale. Man wechselt zwischen leerem Raum und den Varianten, dreht den Raum oder geht hinein, öffnet das Fenster und vergleicht darunter Stückliste, Lagerfläche und Preise. Auch: Regalplaner, Raumplaner, Kellerregal.">
+<meta name="claude:search" content="3D-Modell eines Kellerraums mit fünf Varianten für schwarze Schwerlastregale. Man wechselt zwischen leerem Raum und den Varianten, dreht den Raum oder geht hinein, öffnet das Fenster und vergleicht darunter Stückliste, Lagerfläche und Preise. Auch: Regalplaner, Raumplaner, Kellerregal.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap');
 :root{color-scheme:light dark;--bg:light-dark(#cfcac2,#1d1c1a);--ink:light-dark(#1b1a18,#f3f0ea);--panel:light-dark(#fffffff2,#2b2a27f2);--line:light-dark(#0002,#fff3)}
@@ -50,10 +50,10 @@ input{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid
 <button id="dims" aria-pressed="true">Maße</button>
 <button id="win" aria-pressed="false">Fenster öffnen</button>
 <button id="more">Stückliste und Preise</button>
-<label>Gang (cm) <input id="gang" type="number" min="70" max="70" step="5" value="70" disabled></label>
+<label style="display:none">Gang (cm) <input id="gang" type="number" min="70" max="70" step="5" value="70" disabled></label>
 <label>Raumhöhe (cm, geschätzt) <input id="height" type="number" min="215" max="300" step="1" value="222"></label>
 </footer></div>
-<section id="list"><h2>Neun Varianten im Vergleich</h2>
+<section id="list"><h2>Fünf Varianten im Vergleich</h2>
 <p>Alle Regale sind 40 cm tief und schwarz, im Raum stehen zwei hohe, parallele Reihen. F6, F7 und F8 sind wie F aufgebaut, nur mit längeren Reihen. Außer bei F und F8 enden beide Reihen auf einer Linie. An der 3,39-m-Wand stehen immer 3,30 m Regal. Nur das Regal direkt unter dem Fenster bleibt halbhoch, damit der Flügel aufgeht. Befestigungsmaterial ist nicht eingerechnet.</p>
 <p><a href="Kellerraum-Regale.pdf">Alles als PDF öffnen (auch ohne Internet nutzbar, wenn vorher gespeichert)</a></p>
 <div id="cards"></div>
@@ -64,20 +64,19 @@ input{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid
 </ul>
 <h3>So werden die Reihen im Raum angeschraubt</h3>
 <ol class="notes">
-<li>Zuerst die Regale an der 3,39-m-Wand fest in die Wand dübeln, bei F, F1, F2, F6, F7 und F8 auch die an der Fensterwand.</li>
-<li>Bei diesen Varianten gelochte Montageschienen aus Stahl waagerecht auf die Front des Fensterregals schrauben und die Reihen daran befestigen. Bei F und F8 steht die vordere Reihe direkt an der Fensterwand. Bei F6 und F7 bleiben dort 4 cm Abstand, damit beide Reihen bündig enden: Holzklötze oder Winkel dazwischensetzen.</li>
-<li>Bei F3, F4 und F5 das erste Regal jeder Reihe mit der schmalen Seite direkt an die Fensterwand dübeln, das hohe zusätzlich auf 170 cm Höhe.</li>
+<li>Zuerst die Regale an der 3,39-m-Wand und an der Fensterwand fest in die Wand dübeln.</li>
+<li>Gelochte Montageschienen aus Stahl waagerecht auf die Front des Fensterregals schrauben und die Reihen daran befestigen. Bei F und F8 steht die vordere Reihe direkt an der Fensterwand. Bei F6 und F7 bleiben dort 4 cm Abstand, damit beide Reihen bündig enden: Holzklötze oder Winkel dazwischensetzen.</li>
 <li>Alle Regale einer Reihe an den Pfosten miteinander verschrauben, auf etwa 45, 85 und 170 cm Höhe. Im Modell sind die Schrauben gelb.</li>
 <li>Durchgehende Schrauben M6 oder M8 mit großen Unterlegscheiben und selbstsichernden Muttern nehmen. Vorhandene Löcher in den Pfosten nutzen, wenn sie passen.</li>
 <li>Jedes hohe Regal im Raum auf beiden Seiten mit Winkeln am Boden festdübeln, nicht nur das am freien Ende. Je länger die Reihe, desto wichtiger ist das. Vor dem Bohren klären, ob dort eine Fußbodenheizung oder Leitungen liegen.</li>
 </ol>
 <h3>Vor dem Kauf</h3>
 <ul class="notes">
-<li>Beide Gänge und den Durchgang am Boden abkleben und mit der größten Kiste ausprobieren. Die Gänge sind Sackgassen, man geht vorwärts hinein und muss sich darin drehen. Bei F3, F4 und F5 lässt sich die Gangbreite oben zwischen 70 und 90 cm einstellen.</li>
-<li>Bei F, F1, F2, F6, F7 und F8 verdecken die Reihen einen Teil des Fensterregals. Bei F3, F4 und F5 ist jedes Fach erreichbar.</li>
+<li>Beide Gänge und den Durchgang am Boden abkleben und mit der größten Kiste ausprobieren. Die Gänge sind Sackgassen, man geht vorwärts hinein und muss sich darin drehen.</li>
+<li>Die Reihen verdecken einen Teil des Fensterregals. Dorthin gehört, was man selten braucht.</li>
 <li>Breite beider Wände am Boden und auf 180 cm Höhe nachmessen. An der 3,39-m-Wand bleiben mit Sockelleisten etwa 7 cm Luft.</li>
 <li>Unter dem Fenster dürfen Kisten auf den halbhohen Regalen höchstens etwa 55 cm hoch sein, sonst blockieren sie den Flügel. Zwischen Flügel und vorderer Reihe bleiben bei 70 cm Gang rechnerisch nur etwa 4 cm.</li>
-<li>Arebos gibt an, dass sich das 180er auch als zwei halbhohe Regale aufbauen lässt. Aus einem geteilten Regal kommen fünf Böden, ein halbhohes bekommt hier drei. Bei F3, F4 und F5 bleibt eine Hälfte mit zwei Böden übrig, bei den anderen eine Hälfte mit einem Boden.</li>
+<li>Arebos gibt an, dass sich das 180er auch als zwei halbhohe Regale aufbauen lässt. Aus einem geteilten Regal kommen fünf Böden, ein halbhohes bekommt hier drei. Es bleibt jeweils eine Hälfte mit einem Boden übrig.</li>
 <li>Schweres nach unten stellen. Vor dem Verschrauben in der Anleitung prüfen, ob der Hersteller zusätzliche Löcher erlaubt. Die Befestigung ist nicht statisch berechnet.</li>
 <li>Beim 80er von Baudim steht im Titel 80 cm Breite, in den Zusatzangaben aber 90 cm. Vor dem Bestellen beim Shop nachfragen.</li>
 <li>Kein Regal darf tiefer als 40 cm sein. Das Außenmaß im Shop prüfen, nicht nur das Maß der Böden.</li>
@@ -118,8 +117,8 @@ const SET={n:'2er-Set 180 × 90 × 40, schwarz, Arebos',eur:39.90,url:'https://w
  HUNDERT20={n:'Regal 180 × 120 × 40, schwarz, toom',eur:44.99,url:'https://toom.de/p/schwerlast-steckregal-mit-5-boeden-a-150-kg-traglast-schwarz-180-x-120-x-40-cm/10487738'},
  VERSAND={n:'Versand Baudim (Arebos liefert versandkostenfrei)',eur:4.99},VERSAND2={n:'Versand Baudim, 2 Pakete gerechnet (Arebos liefert versandkostenfrei)',eur:9.98},VERSAND3={n:'Versand Baudim (Arebos frei, toom ab 59 € frei)',eur:4.99},VERSAND4={n:'Versand Baudim 4,99 € und toom 5,95 € (Arebos frei)',eur:10.94},FREI={n:'Versand (Arebos frei, toom ab 59 € frei)',eur:0};
 const RX=3.605,RZ=4.385,DEEP=.40,X0=.28,TX=RX-DEEP-.025; // 'q' = zweite Reihe: Vorderkante z=F0, stößt bei TX an das Regal der Fensterwand
-const GANG={leer:.7,f:.7,f6:.7,f7:.7,f8:.7,f1:.7,f2:.7,f3:.7,f4:.7,f5:.8}; // Gangbreite je Variante
-const kamm=k=>k==='f3'||k==='f4'||k==='f5'; // Reihen stehen direkt an der Fensterwand, ohne Fensterregal
+const GANG={leer:.7,f:.7,f6:.7,f7:.7,f8:.7,f2:.7}; // Gangbreite je Variante
+const kamm=k=>false; // Reihen stehen direkt an der Fensterwand, ohne Fensterregal
 let gang=.7,F0=0,F1=0; // F0 = mittlere Reihe, F1 = vordere Reihe
 const setF=k=>{gang=GANG[k];F0=RZ-2*DEEP-gang;F1=F0-DEEP-gang};
 const rows=k=>[F1,F0],front=k=>F1,lane=k=>F0+DEEP,breit=k=>gang; // Gang vor der 3,39-m-Wand: Beginn und Breite
@@ -131,22 +130,14 @@ const VARS={
  leer:{n:'Leer',u:[],q:[]},
  f:{n:'F Bisher',t:'Der bisherige Favorit, zum Vergleich. Beide Reihen sind 1,80 m lang, enden aber 43 cm versetzt, weil die mittlere vor dem Fensterregal beginnt.',
   u:[...WAND,...F3],q:[...reihe('q',TX,['l3','s90']),...reihe('r',RX,['s90','s90'])],kauf:[[4,SET],[1,SECHZIG],[1,VERSAND]]},
- f6:{n:'F6 Wie F, lang',t:'Genau wie F, das Regal an der Fensterwand bleibt. Nur die beiden Reihen sind länger, etwa so lang wie bei F4, und enden auf einer Linie.',
+ f6:{n:'F6 Wie F, lang',t:'Genau wie F, das Regal an der Fensterwand bleibt. Nur die beiden Reihen sind länger und enden auf einer Linie.',
   u:[...WAND,...F3],q:[...reihe('q',TX,['l3','s80','s60']),...reihe('r',TX+DEEP,['s90','s90','s90'])],kauf:[[4,SET],[2,SECHZIG],[1,ACHTZIG],[1,VERSAND2]]},
- f7:{n:'F7 Wie F, mittel',t:'Wie F6, aber 20 cm mehr Durchgang. Die Reihen enden zwischen denen von F3 und F4, ebenfalls auf einer Linie. In der Regalwand stehen zwei 120er, das spart hier Geld.',
+ f7:{n:'F7 Wie F, mittel',t:'Wie F6, aber 20 cm mehr Durchgang. Beide Reihen enden ebenfalls auf einer Linie. In der Regalwand stehen zwei 120er, das spart hier Geld.',
   u:[...WAND120,...F3],q:[...reihe('q',TX,['l3','s120']),...reihe('r',TX+DEEP,['s90','s80','s80'])],kauf:[[2,SET],[1,ACHTZIG2],[3,HUNDERT20],[1,VERSAND3]]},
  f8:{n:'F8 Wie F, günstig',t:'Auch wie F mit längeren Reihen, aber nur aus den günstigen Breiten. Dafür enden die Reihen nicht ganz bündig, die vordere steht 17 cm weiter vor.',
   u:[...WAND,...F3],q:[...reihe('q',TX,['l3','s120']),...reihe('r',RX,['s90','s90','s90'])],kauf:[[4,SET],[1,SECHZIG],[1,HUNDERT20],[1,VERSAND4]]},
- f1:{n:'F1 Bündig',t:'Wie F, aber beide Reihen enden genau auf einer Linie. Dafür läuft das Fensterregal ein Regal weiter, und beide Reihen setzen daran an.',
-  u:[...WAND,...F4],q:[...reihe('q',TX,['l3','s90']),...reihe('r',TX,['s90','s90'])],kauf:[[4,SET],[1,EINZEL],[1,SECHZIG],[1,VERSAND]]},
- f2:{n:'F2 Bündig, länger',t:'Aufbau wie F1, aber beide Reihen sind mit 120er-Regalen auf 2,10 m verlängert. Die meiste Lagerfläche. Auch in der Regalwand stehen zwei 120er, deshalb reichen zwei Shops.',
-  u:[...WAND120,...F4],q:[...reihe('q',TX,['l3','s120']),...reihe('r',TX,['s90','s120'])],kauf:[[2,SET],[1,EINZEL],[4,HUNDERT20],[1,FREI]]},
- f3:{n:'F3 Gerade Reihen',t:'Beide Reihen beginnen direkt an der Fensterwand und sind 2,40 m lang. Das Fensterregal entfällt, dadurch verdeckt kein Regal ein anderes. Regalwand und Reihen haben dieselbe Einteilung, die Pfosten stehen fast genau hintereinander.',
-  u:WAND,q:[...reihe('q',RX,['l3','s90','s60']),...reihe('r',RX,['s90','s90','s60'])],kauf:[[3,SET],[1,EINZEL],[3,SECHZIG],[1,VERSAND2]]},
- f4:{n:'F4 Gerade, lang',t:'Wie F3, aber beide Reihen sind 2,70 m lang und bestehen nur aus 90er-Regalen. Die längsten Reihen, trotzdem bleiben an der Türwand 90 cm Durchgang.',
-  u:WAND,q:[...reihe('q',RX,['l3','s90','s90']),...reihe('r',RX,['s90','s90','s90'])],kauf:[[4,SET],[1,EINZEL],[1,SECHZIG],[1,VERSAND]]},
- f5:{n:'F5 Gerade, breiter Gang',t:'Dieselben Regale wie F4, aber beide Gänge sind 80 statt 70 cm breit. Dafür rückt die vordere Reihe 20 cm näher zur Türseite.',
-  u:WAND,q:[...reihe('q',RX,['l3','s90','s90']),...reihe('r',RX,['s90','s90','s90'])],kauf:[[4,SET],[1,EINZEL],[1,SECHZIG],[1,VERSAND]]}};
+ f2:{n:'F2 Bündig, länger',t:'Das Regal an der Fensterwand ist hier ein Regal länger, und beide Reihen setzen daran an. Sie sind gleich lang und enden auf einer Linie. Die meiste Lagerfläche. Auch in der Regalwand stehen zwei 120er, deshalb reichen zwei Shops.',
+  u:[...WAND120,...F4],q:[...reihe('q',TX,['l3','s120']),...reihe('r',TX,['s90','s120'])],kauf:[[2,SET],[1,EINZEL],[4,HUNDERT20],[1,FREI]]}};
 const rectOf=([k,w,o])=>{const a=ART[k];return a.eck?[RX-.7,RZ-.7,RX,RZ]:w==='s'?[o,RZ-DEEP,o+a.w,RZ]:w==='q'?[o-a.w,F0,o,F0+DEEP]:w==='r'?[o-a.w,F1,o,F1+DEEP]:[RX-DEEP,o-a.w,RX,o]};
 const row2=k=>VARS[k].q,units=k=>VARS[k].u.concat(row2(k));
 let variant='f6',winOpen=false,sash=null;setF(variant);
@@ -333,8 +324,8 @@ function go(k){
     if(v.f&&variant!=='leer'){const [x,z,tx,tz]=v.f();pos.x=x;pos.z=z;yaw=Math.atan2(tz-z,tx-x)}}
   $('hint').textContent=mode==='out'?'Ziehen dreht den Raum, Mausrad oder zwei Finger zoomen':'Ziehen zum Umsehen, Pfeiltasten, Mausrad oder zwei Finger zum Gehen';
   ask()}
-function route(){ // Adresse: #variante-ansicht, z. B. #f4-fenster
-  const h=location.hash.slice(1),m=/^(leer|f[1-8]?)-([a-z]+)$/.exec(h),has=k=>Object.prototype.hasOwnProperty.call(VIEWS,k);
+function route(){ // Adresse: #variante-ansicht, z. B. #f6-fenster
+  const h=location.hash.slice(1),m=/^(leer|f[2678]?)-([a-z]+)$/.exec(h),has=k=>Object.prototype.hasOwnProperty.call(VIEWS,k);
   if(m&&has(m[2])){if(m[1]!==variant||!rack)setVar(m[1]);go(m[2])}else{setVar(variant);go(has(h)?h:'aussen')}}
 const keep=k=>{try{history.replaceState(null,'','#'+k+'-'+view)}catch(e){}};
 const nav=(r,v)=>{const h=r+'-'+v;if(location.hash.slice(1)!==h)try{history.pushState(null,'','#'+h)}catch(e){}setVar(r);go(v)};
