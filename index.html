@@ -41,9 +41,10 @@ input{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid
 #err[hidden]{display:none}
 @media(max-width:600px){footer{padding:8px 12px;gap:8px}button{padding:0 10px;font-size:14px}h1{width:100%}}
 @media(max-width:600px){footer nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}footer nav button{flex:none;white-space:nowrap}footer label:last-of-type,#hint{display:none}#labels span{font-size:10px;padding:1px 4px}}
-.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:12px 0}
-.st>div{background:var(--panel);border-radius:10px;padding:16px 20px}.st h4{margin:0 0 10px;font-size:16px;font-weight:600}.st h4 small{display:block;font-weight:400;font-size:14px}
-.sr{display:grid;grid-template-columns:7.6em 1fr 5em;gap:8px;align-items:center;font-size:14px;font-weight:400;padding:4px 0}.sr i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--bar)}.sr b{font-size:14px;font-weight:600;line-height:1.4;text-align:right;white-space:nowrap}
+.st{background:var(--panel);border-radius:10px;padding:12px 20px;margin:12px 0;max-width:760px}
+.sr{display:grid;grid-template-columns:minmax(0,11em) 1fr auto;gap:12px;align-items:center;padding:7px 0;font-weight:400}.sr b{font-size:inherit;font-weight:600;line-height:1.4;min-width:5.6em;text-align:right;white-space:nowrap}.sh>*,.sh>b{font-size:13px;font-weight:400}
+.sb{display:flex;align-items:center;gap:8px;padding-right:3.4em}.sb i{height:18px;border-radius:0 4px 4px 0;background:var(--bar);flex:none}.sb em{font-style:normal;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.st{padding:10px 14px}.sr{grid-template-columns:6.6em 1fr auto;gap:8px;font-size:14px}.sr b{min-width:4.9em}}
 </style></head><body>
 <div id="stage"><main><canvas id="c" tabindex="0" aria-label="3D-Modell des leeren Raums"></canvas><div id="labels"></div><p id="hint"></p><p id="err">3D-Ansicht wird geladen …</p></main>
 <footer>
@@ -406,8 +407,8 @@ const cards=()=>{stat.length=0;$('cards').innerHTML=Object.entries(VARS).filter(
   const q=row2(k).map(rectOf),row=Math.min(...q.map(a=>a[0])),row1=Math.max(...['q','r'].map(w=>Math.min(...row2(k).filter(u=>u[1]===w).map(u=>rectOf(u)[0])))),sum=w=>row2(k).filter(u=>u[1]===w).reduce((n,u)=>n+ART[u[0]].w,0);
   stat.push([v.n.split(',')[0],eur,area]);
   return `<article><h3>${v.n}</h3><p>${v.t}</p><dl><dt>Lagerfläche aller Böden</dt><dd>${de(area,1)} m²</dd><dt>Fensterwand mit Regal</dt><dd>${kamm(k)?'nur Reihenenden':Math.round((4.4-end)/4.4*100)+' %'}</dd><dt>Reihen vorn / Mitte</dt><dd>${de(sum('r'),2)} / ${de(sum('q'),2)} m</dd><dt>Durchgang an der Türwand</dt><dd>${de(row,2)} m${row1-row>.02?' und '+de(row1,2)+' m':''}</dd><dt>Beide Gänge, je</dt><dd>${de(breit(k),2)} m</dd><dt>Vor der Reihe frei</dt><dd>${de(front(k),2)} m</dd></dl><ul>${v.kauf.map(([n,a])=>`<li><span>${a.url?`${n} × <a href="${a.url}" target="_blank" rel="noopener">${a.n}</a>`:a.n}</span><span>${de(n*a.eur,2)} €</span></li>`).join('')}</ul><p><b>${de(eur,2)} € mit Versand</b></p><button data-show="${k}">In 3D ansehen</button></article>`}).join('');setF(variant);
-  const [a,b]=stat,P=[['Kosten','mit Versand, ohne Schrauben und Dübel',r=>r[1],v=>de(v,2)+' €'],['Lagerfläche','alle Regalböden zusammen',r=>r[2],v=>de(v,1)+' m²'],['Kosten je m² Lagerfläche','kleiner ist besser',r=>r[1]/r[2],v=>de(v,2)+' €']];
-  $('stats').innerHTML=`<p>Nr. 1 ist am günstigsten, auch je m² Lagerfläche. Nr. 2 kostet ${Math.round(b[1]-a[1])} € mehr und bringt ${de(b[2]-a[2],1)} m² mehr. Die meiste Lagerfläche hat Nr. 3.</p><div class="st">${P.map(([t,u,f,z])=>{const m=Math.max(...stat.map(f));return `<div><h4>${t}<small>${u}</small></h4>${stat.map(r=>`<div class="sr" title="${r[0]}: ${de(r[1],2)} €, ${de(r[2],1)} m², ${de(r[1]/r[2],2)} € je m²"><span>${r[0]}</span><i style="width:${(f(r)/m*100).toFixed(1)}%"></i><b>${z(f(r))}</b></div>`).join('')}</div>`}).join('')}</div>`};
+  const m=Math.max(...stat.map(r=>r[1]));
+  $('stats').innerHTML=`<div class="st"><div class="sr sh"><span>Variante</span><span>Kosten mit Versand</span><b>Lagerfläche</b></div>${stat.map(([n,e,q])=>`<div class="sr" title="${n}: ${de(e,2)} €, ${de(q,1)} m²"><span>${n}</span><span class="sb"><i style="width:${(e/m*100).toFixed(1)}%"></i><em>${Math.round(e)} €</em></span><b>${de(q,1)} m²</b></div>`).join('')}</div>`};
 $('cards').addEventListener('click',e=>{const k=e.target.dataset.show;if(k){nav(k,'aussen');scrollTo(0,0)}});
 build();cards();route();size();
 }}
