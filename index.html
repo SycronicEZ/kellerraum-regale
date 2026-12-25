@@ -6,7 +6,7 @@
 <meta name="claude:search" content="3D-Modell eines Kellerraums mit fünf Varianten für schwarze Schwerlastregale. Man wechselt zwischen leerem Raum und den Varianten, dreht den Raum oder geht hinein, öffnet das Fenster und vergleicht darunter Stückliste, Lagerfläche und Preise. Auch: Regalplaner, Raumplaner, Kellerregal.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap');
-:root{color-scheme:light dark;--bg:light-dark(#cfcac2,#1d1c1a);--ink:light-dark(#1b1a18,#f3f0ea);--panel:light-dark(#fffffff2,#2b2a27f2);--line:light-dark(#0002,#fff3)}
+:root{color-scheme:light dark;--bg:light-dark(#cfcac2,#1d1c1a);--ink:light-dark(#1b1a18,#f3f0ea);--panel:light-dark(#fffffff2,#2b2a27f2);--line:light-dark(#0002,#fff3);--bar:light-dark(#2a78d6,#3987e5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
@@ -41,6 +41,9 @@ input{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid
 #err[hidden]{display:none}
 @media(max-width:600px){footer{padding:8px 12px;gap:8px}button{padding:0 10px;font-size:14px}h1{width:100%}}
 @media(max-width:600px){footer nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}footer nav button{flex:none;white-space:nowrap}footer label:last-of-type,#hint{display:none}#labels span{font-size:10px;padding:1px 4px}}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:12px 0}
+.st>div{background:var(--panel);border-radius:10px;padding:16px 20px}.st h4{margin:0 0 10px;font-size:16px;font-weight:600}.st h4 small{display:block;font-weight:400;font-size:14px}
+.sr{display:grid;grid-template-columns:7.6em 1fr 5em;gap:8px;align-items:center;font-size:14px;font-weight:400;padding:4px 0}.sr i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--bar)}.sr b{font-size:14px;font-weight:600;line-height:1.4;text-align:right;white-space:nowrap}
 </style></head><body>
 <div id="stage"><main><canvas id="c" tabindex="0" aria-label="3D-Modell des leeren Raums"></canvas><div id="labels"></div><p id="hint"></p><p id="err">3D-Ansicht wird geladen …</p></main>
 <footer>
@@ -55,6 +58,8 @@ input{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid
 </footer></div>
 <section id="list"><h2>Fünf Varianten im Vergleich</h2>
 <p>Alle Regale sind 40 cm tief und schwarz, im Raum stehen zwei hohe, parallele Reihen. Sortiert von günstig nach teuer. Außer bei Nr. 1 und 2 enden beide Reihen auf einer Linie. An der 3,39-m-Wand stehen immer 3,30 m Regal. Nur das Regal direkt unter dem Fenster bleibt halbhoch, damit der Flügel aufgeht. Befestigungsmaterial ist nicht eingerechnet.</p>
+<h3>Kosten und Lagerfläche</h3>
+<div id="stats"></div><!--/stats-->
 <p><a href="Kellerraum-Regale.pdf">Alles als PDF öffnen (auch ohne Internet nutzbar, wenn vorher gespeichert)</a></p>
 <div id="cards"></div>
 <h3>Lassen sich die Regale verlängern?</h3>
@@ -393,12 +398,16 @@ const size=()=>{const r=cv.parentElement.getBoundingClientRect();vw=Math.max(1,r
 const ro=new ResizeObserver(size);ro.observe(cv.parentElement);
 if(document.fonts)document.fonts.ready.then(ask);
 const de=(v,n)=>v.toFixed(n).replace('.',',');
-const cards=()=>{$('cards').innerHTML=Object.entries(VARS).filter(([k])=>k!=='leer').map(([k,v])=>{
+const stat=[];
+const cards=()=>{stat.length=0;$('cards').innerHTML=Object.entries(VARS).filter(([k])=>k!=='leer').map(([k,v])=>{
   setF(k);const all=units(k);
   const eur=v.kauf.reduce((q,[n,a])=>q+n*a.eur,0),area=all.reduce((q,u)=>{const a=ART[u[0]];return q+a.w*DEEP*a.b},0);
   const end=Math.min(...all.filter(u=>u[1]==='f'||u[1]==='r').map(u=>rectOf(u)[1]));
   const q=row2(k).map(rectOf),row=Math.min(...q.map(a=>a[0])),row1=Math.max(...['q','r'].map(w=>Math.min(...row2(k).filter(u=>u[1]===w).map(u=>rectOf(u)[0])))),sum=w=>row2(k).filter(u=>u[1]===w).reduce((n,u)=>n+ART[u[0]].w,0);
-  return `<article><h3>${v.n}</h3><p>${v.t}</p><dl><dt>Lagerfläche aller Böden</dt><dd>${de(area,1)} m²</dd><dt>Fensterwand mit Regal</dt><dd>${kamm(k)?'nur Reihenenden':Math.round((4.4-end)/4.4*100)+' %'}</dd><dt>Reihen vorn / Mitte</dt><dd>${de(sum('r'),2)} / ${de(sum('q'),2)} m</dd><dt>Durchgang an der Türwand</dt><dd>${de(row,2)} m${row1-row>.02?' und '+de(row1,2)+' m':''}</dd><dt>Beide Gänge, je</dt><dd>${de(breit(k),2)} m</dd><dt>Vor der Reihe frei</dt><dd>${de(front(k),2)} m</dd></dl><ul>${v.kauf.map(([n,a])=>`<li><span>${a.url?`${n} × <a href="${a.url}" target="_blank" rel="noopener">${a.n}</a>`:a.n}</span><span>${de(n*a.eur,2)} €</span></li>`).join('')}</ul><p><b>${de(eur,2)} € mit Versand</b></p><button data-show="${k}">In 3D ansehen</button></article>`}).join('');setF(variant)};
+  stat.push([v.n.split(',')[0],eur,area]);
+  return `<article><h3>${v.n}</h3><p>${v.t}</p><dl><dt>Lagerfläche aller Böden</dt><dd>${de(area,1)} m²</dd><dt>Fensterwand mit Regal</dt><dd>${kamm(k)?'nur Reihenenden':Math.round((4.4-end)/4.4*100)+' %'}</dd><dt>Reihen vorn / Mitte</dt><dd>${de(sum('r'),2)} / ${de(sum('q'),2)} m</dd><dt>Durchgang an der Türwand</dt><dd>${de(row,2)} m${row1-row>.02?' und '+de(row1,2)+' m':''}</dd><dt>Beide Gänge, je</dt><dd>${de(breit(k),2)} m</dd><dt>Vor der Reihe frei</dt><dd>${de(front(k),2)} m</dd></dl><ul>${v.kauf.map(([n,a])=>`<li><span>${a.url?`${n} × <a href="${a.url}" target="_blank" rel="noopener">${a.n}</a>`:a.n}</span><span>${de(n*a.eur,2)} €</span></li>`).join('')}</ul><p><b>${de(eur,2)} € mit Versand</b></p><button data-show="${k}">In 3D ansehen</button></article>`}).join('');setF(variant);
+  const [a,b]=stat,P=[['Kosten','mit Versand, ohne Schrauben und Dübel',r=>r[1],v=>de(v,2)+' €'],['Lagerfläche','alle Regalböden zusammen',r=>r[2],v=>de(v,1)+' m²'],['Kosten je m² Lagerfläche','kleiner ist besser',r=>r[1]/r[2],v=>de(v,2)+' €']];
+  $('stats').innerHTML=`<p>Nr. 1 ist am günstigsten, auch je m² Lagerfläche. Nr. 2 kostet ${Math.round(b[1]-a[1])} € mehr und bringt ${de(b[2]-a[2],1)} m² mehr. Die meiste Lagerfläche hat Nr. 3.</p><div class="st">${P.map(([t,u,f,z])=>{const m=Math.max(...stat.map(f));return `<div><h4>${t}<small>${u}</small></h4>${stat.map(r=>`<div class="sr" title="${r[0]}: ${de(r[1],2)} €, ${de(r[2],1)} m², ${de(r[1]/r[2],2)} € je m²"><span>${r[0]}</span><i style="width:${(f(r)/m*100).toFixed(1)}%"></i><b>${z(f(r))}</b></div>`).join('')}</div>`}).join('')}</div>`};
 $('cards').addEventListener('click',e=>{const k=e.target.dataset.show;if(k){nav(k,'aussen');scrollTo(0,0)}});
 build();cards();route();size();
 }}
