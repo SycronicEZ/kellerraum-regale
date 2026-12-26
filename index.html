@@ -88,17 +88,17 @@ article,.tg{grid-template-columns:minmax(0,1fr)}.pic{position:relative;top:0}
 </div>
 <section class="band" id="kosten"><div class="in"><h2>Was kostet wie viel Platz?</h2><div id="stats"></div><!--/stats--></div></section>
 <section class="band" id="list"><div class="in"><h2>Die drei Varianten</h2>
-<p>Sortiert von günstig nach teuer, alle Reihen enden bündig. Nr. 3 ist die Referenz, Nr. 2 kommt ihr für weniger Geld am nächsten. Unter dem Fenster bleibt es halbhoch, damit der Flügel aufgeht. Schrauben und Dübel sind nicht eingerechnet.</p>
+<p>Sortiert von günstig nach teuer, alle Reihen enden bündig. Nr. 1 und 2 bestehen nur aus einem Regalmodell, Nr. 3 ist die Referenz. Unter dem Fenster bleibt es halbhoch, damit der Flügel aufgeht. Schrauben und Dübel sind nicht eingerechnet.</p>
 <div id="cards"></div></div></section>
 <section class="band" id="tipps"><div class="in"><h2>Vor dem Kauf</h2><div class="tg">
 <div><h3>Nachmessen</h3>
 <p>Beide Gänge und den Durchgang am Boden abkleben und mit der größten Kiste ausprobieren. Die Gänge sind Sackgassen, man muss sich darin drehen.</p>
-<p>Beide Wände am Boden und auf 180 cm Höhe messen. An der 3,39-m-Wand bleiben mit Sockelleisten insgesamt etwa 7 cm Luft. Die Gänge richten sich nach den 70ern: erst diese hinstellen, dann die Reihen direkt daran.</p>
+<p>Beide Wände am Boden und auf 180 cm Höhe messen. An der 3,39-m-Wand bleiben am Türende bei Nr. 1 und 2 etwa 27 cm frei, bei Nr. 3 insgesamt etwa 7 cm Luft.</p>
 <p>Kein Regal darf tiefer als 40 cm sein. Das Außenmaß im Shop zählt, nicht das Maß der Böden.</p></div>
 <div><h3>Das Fenster muss aufgehen</h3>
 <p>Kisten unter dem Fenster dürfen auf den halbhohen Regalen höchstens etwa 55 cm hoch sein.</p>
-<p>Zwischen Fensterflügel und dem nächsten hohen Regal bleiben rechnerisch bei Nr. 1 etwa 18 cm, bei Nr. 2 und 3 nur etwa 8 cm. Vor dem Bohren nachmessen.</p>
-<p>Die Reihen verdecken einen Teil des Fensterregals. Dorthin gehört, was man selten braucht.</p></div>
+<p>Zwischen Fensterflügel und dem nächsten hohen Regal bleiben rechnerisch bei Nr. 1 und 2 etwa 22 cm, bei Nr. 3 nur etwa 8 cm. Vor dem Bohren nachmessen.</p>
+<p>Die Reihen und die Ecke verdecken einen Teil der Regale an der Fensterwand. Dorthin gehört, was man selten braucht.</p></div>
 <div><h3>Sicher aufstellen</h3>
 <p>Jedes hohe Regal im Raum am Boden festdübeln und Schweres nach unten stellen. Vorher klären, ob im Boden Leitungen oder eine Fußbodenheizung liegen.</p>
 <p>In der Anleitung prüfen, ob der Hersteller zusätzliche Löcher erlaubt. Die Befestigung ist nicht statisch berechnet.</p>
@@ -106,7 +106,7 @@ article,.tg{grid-template-columns:minmax(0,1fr)}.pic{position:relative;top:0}
 <div><h3>Richtig bestellen</h3>
 <p>Beim 80er von Baudim (nur Nr. 3) stehen im eigenen Shop des Herstellers zwei Breiten, 80 und 90 cm. Vor dem Bestellen nachfragen.</p>
 <p>Laut Arebos lässt sich das 180er als zwei halbhohe Regale aufbauen. Baudim zeigt das auf den Bildern auch bei seinen Regalen. Aus fünf Böden werden dabei drei und zwei.</p>
-<p>Die 90er kommen von Arebos, die schmalen von Baudim. Das 70er ist nur 30 cm tief. Beide sind schwarz mit hellen MDF-Böden, Schwarzton und Pfosten können aber leicht abweichen.</p></div>
+<p>Nr. 1 und 2 sind komplett von Arebos und sehen einheitlich aus. Am besten alles auf einmal bestellen. Bei Nr. 3 kommen die schmalen Regale von Baudim, Schwarzton und Pfosten können dort abweichen.</p></div>
 <div><h3>Später verlängern</h3>
 <p>Ausziehen lassen sich die Regale nicht. Man stellt ein weiteres daneben und verschraubt die Pfosten. Es gibt sie mit 60, 70, 80, 90 und 120 cm Breite.</p>
 <p>Ein echtes System mit Anbauregal wäre das Schulte-Grundregal 120 × 180 × 40 bei toom: 64,99 €, vier Böden, 65 statt 150 bis 175 kg je Boden. Ein passendes schwarzes Anbauregal mit Preis war nicht zu finden.</p></div>
@@ -166,15 +166,15 @@ const F3=[['l3','f',RZ-DEEP],['l3','f',RZ-DEEP-.9]],F4=[...F3,['s90','f',RZ-DEEP
 const reihe=(w,x,arten)=>arten.map(a=>{const u=[a,w,x];x-=ART[a].w;return u}); // Regale einer Reihe ab x Richtung Türwand
 const VARS={
  leer:{n:'Leer',u:[],q:[]},
- f7:{n:'1 Kompakt, ca. 240 €',t:'Aufbau wie Nr. 2, aber das erste Regal der vorderen Reihe ist halbhoch. So spart man ein Regal.',
-  u:[...WAND,...ZW],q:[...reihe('q',RX,['l3','s90','s90']),...reihe('r',RX,['l2','s90','s90'])],kauf:[[4,SET],[1,SECHZIGE],[1,SIEBZIGE],[1,FREI2]]},
- f2:{n:'2 Wie Referenz, ca. 260 €',t:'Gleich lange Reihen und fast gleich viel Platz wie die Referenz, aber ohne das teure 80er. Beide Reihen beginnen direkt an der Fensterwand. Dazwischen stehen halbhohe 70er, die den Gang genau ausfüllen, also ohne Lücke.',
-  u:[...WAND,...ZW],q:[...reihe('q',RX,['l3','s90','s90']),...reihe('r',RX,['s90','s90','s90'])],kauf:[[4,SET],[1,EINZEL],[1,SECHZIGE],[1,SIEBZIGE],[1,FREI2]]},
+ f7:{n:'1 Alles gleich, ca. 185 €',t:'Nur ein einziges Regalmodell, neunmal: gleiche Marke, gleiches Schwarz, überall 40 cm tief. Wand, Ecke und Fensterwand sind ohne Lücke verbunden, beide Reihen enden bündig.',
+  u:[...WAND90,['s90','f',RZ],['l3','f',RZ-.9],['l3','f',RZ-1.8]],q:[...reihe('q',RX-DEEP,['l3','s90']),...reihe('r',RX-DEEP,['s90','s90'])],kauf:[[4,SET],[1,EINZEL],[1,FREI]]},
+ f2:{n:'2 Alles gleich plus, ca. 200 €',t:'Wie Nr. 1, dazu ein zehntes gleiches Regal an der Fensterwand Richtung Eingang. Fast so viel Platz wie die Referenz.',
+  u:[...WAND90,['s90','f',RZ],['l3','f',RZ-.9],['l3','f',RZ-1.8],['s90','f',RZ-2.7]],q:[...reihe('q',RX-DEEP,['l3','s90']),...reihe('r',RX-DEEP,['s90','s90'])],kauf:[[5,SET],[1,FREI]]},
  f6:{n:'3 Referenz, ca. 275 €',t:'Die Lieblingsvariante, nichts verändert. Nur günstiger gekauft: Die 60er und das 80er kommen über den eBay-Shop von Baudim statt aus dem eigenen Shop.',
   u:[...WAND,...F3],q:[...reihe('q',TX,['l3','s80','s60']),...reihe('r',TX+DEEP,['s90','s90','s90'])],kauf:[[4,SET],[1,SECHZIG2],[1,ACHTZIGE],[1,FREI2]]}};
 const rectOf=([k,w,o])=>{const a=ART[k];return a.eck?[RX-.7,RZ-.7,RX,RZ]:w==='s'?[o,RZ-DEEP,o+a.w,RZ]:w==='q'?[o-a.w,F0,o,F0+DEEP]:w==='r'?[o-a.w,F1,o,F1+DEEP]:[RX-(a.d||DEEP),o-a.w,RX,o]};
 const row2=k=>VARS[k].q,units=k=>VARS[k].u.concat(row2(k));
-let variant='f2',winOpen=false,sash=null;setF(variant);
+let variant='f7',winOpen=false,sash=null;setF(variant);
 
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.03,60);
 const mat=(c,r=.95,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
