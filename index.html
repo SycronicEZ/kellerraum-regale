@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kellerraum mit Schwerlastregalen</title>
-<meta name="claude:search" content="3D-Modell eines Kellerraums mit fünf Varianten für schwarze Schwerlastregale in hellem Salbeigrün. Man wechselt zwischen leerem Raum und den Varianten, dreht den Raum oder geht hinein, öffnet das Fenster und vergleicht darunter Kosten, Lagerfläche und Stücklisten. Auch: Regalplaner, Raumplaner, Kellerregal.">
+<meta name="claude:search" content="3D-Modell eines Kellerraums mit vier Varianten für schwarze Schwerlastregale in hellem Salbeigrün. Man wechselt zwischen leerem Raum und den Varianten, dreht den Raum oder geht hinein, öffnet das Fenster und vergleicht darunter Kosten, Lagerfläche und Stücklisten. Auch: Regalplaner, Raumplaner, Kellerregal.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap');
 :root{color-scheme:light dark;--blue:light-dark(#e0e9e3,#1e2824);--deep:light-dark(#cfdcd4,#2b3833);--acc:light-dark(#42665a,#a9cdbd);--on:light-dark(#fff,#16201c);--bg:light-dark(#fbfcfa,#141917);--ink:light-dark(#26322d,#eef3f0);--soft:light-dark(#5a6761,#aab8b1);--line:light-dark(#d9e1dc,#303d38);--wood:light-dark(#f4e8d5,#2f281f);--bar:light-dark(#6b9182,#8fb5a5);--link:light-dark(#38614f,#a5cbbb)}
@@ -38,7 +38,7 @@ nav{display:flex;gap:4px;background:var(--deep);border-radius:22px}#nav{overflow
 #tools>button,#tools>label{background:var(--deep);border-radius:22px}#tools>button[aria-pressed=true]{background:#ecd6b3;color:#26322d}
 #tools label{display:flex;align-items:center;gap:8px;padding:0 6px 0 16px;font-size:15px;font-weight:500}
 input{font:600 16px Barlow,sans-serif;color:inherit;background:none;border:0;border-bottom:1.5px solid currentColor;width:58px;height:32px}
-#vars{grid-area:rail;background:none;border-radius:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#vars{grid-area:rail;background:none;border-radius:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 #vars button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:12px;background:var(--deep);min-height:108px}
 #vars button:hover{background:color-mix(in srgb,var(--deep),#fff 14%)}#vars button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 #vars svg{height:82px;width:auto;flex:none}#vars span{font-size:15px}#vars b{display:block;font:700 21px/1.05 'Barlow Condensed',sans-serif;margin-bottom:4px}
@@ -80,42 +80,42 @@ article,.tg{grid-template-columns:minmax(0,1fr)}.pic{position:relative;top:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <div id="stage">
-<header id="head"><h1>Fünf Ideen für unseren Keller</h1><p>3,62 × 4,40 m, zwei parallele Reihen, alle Regale schwarz und 40 cm tief.</p></header>
+<header id="head"><h1>Vier Ideen für unseren Keller</h1><p>3,62 × 4,40 m, zwei bündige Reihen, alle Regale schwarz und 40 cm tief.</p></header>
 <div id="now" aria-live="polite"><h2 id="n1"></h2><div class="big" id="n2"></div><small id="n3"></small><dl id="n4"></dl><button id="more">Stückliste ansehen</button></div>
 <main><div id="view"><canvas id="c" tabindex="0" aria-label="3D-Modell des Kellerraums"></canvas><div id="labels"></div><p id="hint"></p><p id="err">3D-Ansicht wird geladen …</p></div>
 <div id="tools"><nav id="nav" aria-label="Ansicht"></nav><button id="dims" aria-pressed="true">Maße</button><button id="win" aria-pressed="false">Fenster öffnen</button><label>Raumhöhe ca. <input id="height" type="number" min="215" max="300" step="1" value="222"> cm</label></div></main>
 <nav id="vars" aria-label="Regalvariante"></nav>
 </div>
 <section class="band" id="kosten"><div class="in"><h2>Was kostet wie viel Platz?</h2><div id="stats"></div><!--/stats--></div></section>
-<section class="band" id="list"><div class="in"><h2>Die fünf Varianten</h2>
-<p>Sortiert von günstig nach teuer. An der 3,39-m-Wand stehen immer 3,30 m Regal. Nur direkt unter dem Fenster bleibt es halbhoch, damit der Flügel aufgeht. Schrauben und Dübel sind nicht eingerechnet.</p>
+<section class="band" id="list"><div class="in"><h2>Die vier Varianten</h2>
+<p>Sortiert von günstig nach teuer, alle Reihen enden bündig. Nr. 1 und 2 kommen komplett von Arebos. Unter dem Fenster bleibt es halbhoch, damit der Flügel aufgeht. Schrauben und Dübel sind nicht eingerechnet.</p>
 <div id="cards"></div></div></section>
 <section class="band" id="tipps"><div class="in"><h2>Vor dem Kauf</h2><div class="tg">
 <div><h3>Nachmessen</h3>
 <p>Beide Gänge und den Durchgang am Boden abkleben und mit der größten Kiste ausprobieren. Die Gänge sind Sackgassen, man muss sich darin drehen.</p>
-<p>Beide Wände am Boden und auf 180 cm Höhe messen. An der 3,39-m-Wand bleiben mit Sockelleisten etwa 7 cm Luft.</p>
+<p>Beide Wände am Boden und auf 180 cm Höhe messen. Bei Nr. 1 und 2 bleiben an der 3,39-m-Wand zur Türseite hin etwa 27 cm frei, bei Nr. 3 und 4 mit Sockelleisten etwa 7 cm.</p>
 <p>Kein Regal darf tiefer als 40 cm sein. Das Außenmaß im Shop zählt, nicht das Maß der Böden.</p></div>
 <div><h3>Das Fenster muss aufgehen</h3>
 <p>Kisten unter dem Fenster dürfen auf den halbhohen Regalen höchstens etwa 55 cm hoch sein.</p>
-<p>Zwischen Fensterflügel und vorderer Reihe bleiben rechnerisch nur etwa 4 cm. Vor dem Bohren nachmessen.</p>
+<p>Zwischen Fensterflügel und dem nächsten hohen Regal bleiben rechnerisch bei Nr. 1 und 2 etwa 23 cm, bei Nr. 3 und 4 nur etwa 8 cm. Vor dem Bohren nachmessen.</p>
 <p>Die Reihen verdecken einen Teil des Fensterregals. Dorthin gehört, was man selten braucht.</p></div>
 <div><h3>Sicher aufstellen</h3>
 <p>Jedes hohe Regal im Raum am Boden festdübeln und Schweres nach unten stellen. Vorher klären, ob im Boden Leitungen oder eine Fußbodenheizung liegen.</p>
 <p>In der Anleitung prüfen, ob der Hersteller zusätzliche Löcher erlaubt. Die Befestigung ist nicht statisch berechnet.</p>
 <p>Die Böden sind aus MDF und quellen bei Feuchtigkeit. Der Keller muss trocken sein.</p></div>
 <div><h3>Richtig bestellen</h3>
-<p>Beim 80er von Baudim (Nr. 4 und 5) stehen im Shop zwei Breiten, 80 und 90 cm. Vor dem Bestellen nachfragen.</p>
-<p>Laut Arebos lässt sich das 180er als zwei halbhohe Regale aufbauen. Ein halbhohes bekommt hier drei der fünf Böden, eine Hälfte mit einem Boden bleibt übrig.</p>
-<p>Die Breiten kommen von verschiedenen Herstellern. Schwarzton, Pfosten und genaue Breite können leicht abweichen.</p></div>
+<p>Beim 80er von Baudim (nur Nr. 3 und 4) stehen im Shop zwei Breiten, 80 und 90 cm. Vor dem Bestellen nachfragen.</p>
+<p>Laut Arebos lässt sich das 180er als zwei halbhohe Regale aufbauen. Bei Nr. 1 haben zwei halbhohe Regale drei Böden und zwei nur zwei. Bei den anderen haben alle drei.</p>
+<p>Nr. 1 und 2 bestehen nur aus einem einzigen Modell, das passt sicher zusammen. Bei Nr. 3 und 4 mischen sich Hersteller, Schwarzton und Breite können leicht abweichen.</p></div>
 <div><h3>Später verlängern</h3>
 <p>Ausziehen lassen sich die Regale nicht. Man stellt ein weiteres daneben und verschraubt die Pfosten. Es gibt sie mit 60, 80, 90 und 120 cm Breite.</p>
 <p>Ein echtes System mit Anbauregal wäre das Schulte-Grundregal 120 × 180 × 40 bei toom: 64,99 €, vier Böden, 65 statt 150 bis 175 kg je Boden. Ein passendes schwarzes Anbauregal mit Preis war nicht zu finden.</p></div>
 <div><h3>Preise</h3>
-<p>Am 25.12.2026 direkt auf den Shopseiten geprüft. Es sind teils Aktionspreise, sie können sich ändern.</p>
+<p>Am 26.12.2026 direkt auf den Shopseiten geprüft. Es sind teils Aktionspreise, sie können sich ändern.</p>
 <p>Versand innerhalb Deutschlands, ohne Inseln.</p>
 <p>Raumhöhe und Fensterhöhe sind aus den Fotos geschätzt.</p></div>
 </div></div></section>
-<section class="band" id="end"><div class="in"><div><h2>Zum Mitnehmen</h2><p>Alle Varianten mit Bildern, Maßen und Preisen auf acht Seiten. Einmal gespeichert geht es auch ohne Internet.</p></div><a href="Kellerraum-Regale.pdf">PDF öffnen</a></div></section>
+<section class="band" id="end"><div class="in"><div><h2>Zum Mitnehmen</h2><p>Alle Varianten mit Bildern, Maßen und Preisen auf sieben Seiten. Einmal gespeichert geht es auch ohne Internet.</p></div><a href="Kellerraum-Regale.pdf">PDF öffnen</a></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -147,32 +147,30 @@ const SET={n:'2er-Set 180 × 90 × 40, schwarz, Arebos',eur:39.90,url:'https://w
  ACHTZIG={n:'Regal 180 × 80 × 40, schwarz, Baudim',eur:51.18,url:'https://baudim.de/product/schwerlastregal-180x80x40-cm-max-tragfaehigkeit-875kg-5-mdf-boeden-schwarz/'},
  ACHTZIG2={n:'2er-Set 180 × 80 × 40, schwarz, Baudim',eur:87.31,url:'https://baudim.de/product/schwerlastregal-180x80x40-cm-2er-set-max-tragfaehigkeit-875kg-5-mdf-boeden-schwarz/'},
  HUNDERT20={n:'Regal 180 × 120 × 40, schwarz, toom',eur:44.99,url:'https://toom.de/p/schwerlast-steckregal-mit-5-boeden-a-150-kg-traglast-schwarz-180-x-120-x-40-cm/10487738'},
- VERSAND={n:'Versand Baudim (Arebos liefert versandkostenfrei)',eur:4.99},VERSAND2={n:'Versand Baudim, 2 Pakete gerechnet (Arebos liefert versandkostenfrei)',eur:9.98},VERSAND3={n:'Versand Baudim (Arebos frei, toom ab 59 € frei)',eur:4.99},VERSAND4={n:'Versand Baudim 4,99 € und toom 5,95 € (Arebos frei)',eur:10.94},FREI={n:'Versand (Arebos frei, toom ab 59 € frei)',eur:0};
+ VERSAND={n:'Versand Baudim (Arebos liefert versandkostenfrei)',eur:4.99},VERSAND2={n:'Versand Baudim, 2 Pakete gerechnet (Arebos liefert versandkostenfrei)',eur:9.98},VERSAND3={n:'Versand Baudim (Arebos frei, toom ab 59 € frei)',eur:4.99},VERSAND4={n:'Versand Baudim 4,99 € und toom 5,95 € (Arebos frei)',eur:10.94},FREI={n:'Versand (Arebos liefert versandkostenfrei)',eur:0};
 const RX=3.605,RZ=4.385,DEEP=.40,X0=.28,TX=RX-DEEP-.025; // 'q' = zweite Reihe: Vorderkante z=F0, stößt bei TX an das Regal der Fensterwand
-const GANG={leer:.7,f:.7,f6:.7,f7:.7,f8:.7,f2:.7}; // Gangbreite je Variante
+const GANG={leer:.7,f:.7,f2:.7,f6:.7,f7:.7}; // Gangbreite je Variante
 const kamm=k=>false; // Reihen stehen direkt an der Fensterwand, ohne Fensterregal
 let gang=.7,F0=0,F1=0; // F0 = mittlere Reihe, F1 = vordere Reihe
 const setF=k=>{gang=GANG[k];F0=RZ-2*DEEP-gang;F1=F0-DEEP-gang};
 const rows=k=>[F1,F0],front=k=>F1,lane=k=>F0+DEEP,breit=k=>gang; // Gang vor der 3,39-m-Wand: Beginn und Breite
 
-const WAND=[['s60','s',X0],['s90','s',X0+.6],['s90','s',X0+1.5],['s90','s',X0+2.4]],WAND120=[['s120','s',X0],['s120','s',X0+1.2],['s90','s',X0+2.4]];
+const WAND90=[['s90','s',RX-DEEP-2.7],['s90','s',RX-DEEP-1.8],['s90','s',RX-DEEP-.9]],WAND=[['s60','s',X0],['s90','s',X0+.6],['s90','s',X0+1.5],['s90','s',X0+2.4]],WAND120=[['s120','s',X0],['s120','s',X0+1.2],['s90','s',X0+2.4]];
 const F3=[['l3','f',RZ-DEEP],['l3','f',RZ-DEEP-.9]],F4=[...F3,['s90','f',RZ-DEEP-1.8]]; // Fensterregal, schließt ohne Lücke an die Regalwand an
 const reihe=(w,x,arten)=>arten.map(a=>{const u=[a,w,x];x-=ART[a].w;return u}); // Regale einer Reihe ab x Richtung Türwand
 const VARS={
  leer:{n:'Leer',u:[],q:[]},
- f:{n:'1 Kurz, ca. 210 €',t:'Die kürzesten Reihen und am günstigsten. Beide sind 1,80 m lang, enden aber 43 cm versetzt, weil die mittlere vor dem Fensterregal beginnt.',
-  u:[...WAND,...F3],q:[...reihe('q',TX,['l3','s90']),...reihe('r',RX,['s90','s90'])],kauf:[[4,SET],[1,SECHZIG],[1,VERSAND]]},
- f8:{n:'2 Lang, ca. 260 €',t:'Aufbau wie Nr. 1, aber mit längeren Reihen aus den günstigen Breiten. Die Reihen enden nicht ganz bündig, die vordere steht 17 cm weiter vor.',
-  u:[...WAND,...F3],q:[...reihe('q',TX,['l3','s120']),...reihe('r',RX,['s90','s90','s90'])],kauf:[[4,SET],[1,SECHZIG],[1,HUNDERT20],[1,VERSAND4]]},
- f2:{n:'3 Mehr Wandregal, ca. 285 €',t:'Das Regal an der Fensterwand ist hier ein Regal länger, und beide Reihen setzen daran an. Sie sind gleich lang und enden auf einer Linie. Die meiste Lagerfläche, und zwei Shops reichen.',
-  u:[...WAND120,...F4],q:[...reihe('q',TX,['l3','s120']),...reihe('r',TX,['s90','s120'])],kauf:[[2,SET],[1,EINZEL],[4,HUNDERT20],[1,FREI]]},
- f6:{n:'4 Lang und bündig, ca. 310 €',t:'Aufbau wie Nr. 1, aber beide Reihen sind deutlich länger und enden auf einer Linie.',
+ f:{n:'1 Günstig, ca. 160 €',t:'Alles von Arebos, nur ein Regalmodell in vier 2er-Sets. Beide Reihen sind 1,80 m lang und enden auf einer Linie. Das halbhohe Regal an der Fensterwand läuft bis in die Ecke.',
+  u:[...WAND90,['l2','f',RZ],['l2','f',RZ-.9],['l3','f',RZ-1.8]],q:[...reihe('q',TX,['l3','s90']),...reihe('r',TX,['s90','s90'])],kauf:[[4,SET],[1,FREI]]},
+ f2:{n:'2 Mehr Böden, ca. 185 €',t:'Aufbau wie Nr. 1, auch alles von Arebos. In der Ecke steht ein hohes statt ein halbhohes Regal, und alle halbhohen haben drei Böden.',
+  u:[...WAND90,['s90','f',RZ],['l3','f',RZ-.9],['l3','f',RZ-1.8]],q:[...reihe('q',TX,['l3','s90']),...reihe('r',TX,['s90','s90'])],kauf:[[4,SET],[1,EINZEL],[1,FREI]]},
+ f6:{n:'3 Bisher Nr. 4, ca. 310 €',t:'Die lange Fassung von vorher. Beide Reihen sind länger und die 3,39-m-Wand ist ganz voll. Dafür zwei Hersteller und fast doppelt so teuer wie Nr. 1.',
   u:[...WAND,...F3],q:[...reihe('q',TX,['l3','s80','s60']),...reihe('r',TX+DEEP,['s90','s90','s90'])],kauf:[[4,SET],[2,SECHZIG],[1,ACHTZIG],[1,VERSAND2]]},
- f7:{n:'5 Mittellang und bündig, ca. 310 €',t:'Wie Nr. 4, aber mit 20 cm mehr Durchgang. Beide Reihen enden ebenfalls auf einer Linie.',
+ f7:{n:'4 Bisher Nr. 5, ca. 310 €',t:'Wie Nr. 3, aber mit 20 cm mehr Durchgang. Hier sind es drei Hersteller.',
   u:[...WAND120,...F3],q:[...reihe('q',TX,['l3','s120']),...reihe('r',TX+DEEP,['s90','s80','s80'])],kauf:[[2,SET],[1,ACHTZIG2],[3,HUNDERT20],[1,VERSAND3]]}};
 const rectOf=([k,w,o])=>{const a=ART[k];return a.eck?[RX-.7,RZ-.7,RX,RZ]:w==='s'?[o,RZ-DEEP,o+a.w,RZ]:w==='q'?[o-a.w,F0,o,F0+DEEP]:w==='r'?[o-a.w,F1,o,F1+DEEP]:[RX-DEEP,o-a.w,RX,o]};
 const row2=k=>VARS[k].q,units=k=>VARS[k].u.concat(row2(k));
-let variant='f6',winOpen=false,sash=null;setF(variant);
+let variant='f',winOpen=false,sash=null;setF(variant);
 
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.03,60);
 const mat=(c,r=.95,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
@@ -379,7 +377,7 @@ function go(k){
   $('hint').textContent=mode==='out'?'Ziehen dreht den Raum, Mausrad zoomt':'Ziehen zum Umsehen, Pfeiltasten zum Gehen';
   ask()}
 function route(){ // Adresse: #variante-ansicht, z. B. #f6-fenster
-  const h=location.hash.slice(1),m=/^(leer|f[2678]?)-([a-z]+)$/.exec(h),has=k=>Object.prototype.hasOwnProperty.call(VIEWS,k);
+  const h=location.hash.slice(1),m=/^(leer|f[267]?)-([a-z]+)$/.exec(h),has=k=>Object.prototype.hasOwnProperty.call(VIEWS,k);
   if(m&&has(m[2])){if(m[1]!==variant||!rack)setVar(m[1]);go(m[2])}else{setVar(variant);go(has(h)?h:'aussen')}}
 const keep=k=>{try{history.replaceState(null,'','#'+k+'-'+view)}catch(e){}};
 const nav=(r,v)=>{const h=r+'-'+v;if(location.hash.slice(1)!==h)try{history.pushState(null,'','#'+h)}catch(e){}setVar(r);go(v)};
